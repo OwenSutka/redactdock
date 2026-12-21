@@ -13,6 +13,7 @@ export function SiteHeader() {
           <a href="/#privacy">Privacy</a>
           <Link to="/pricing">Pricing</Link>
           <a href="/guides/">Guides</a>
+          <Link to="/redaction-checker">Checker</Link>
           <a href="/#faq">FAQ</a>
         </nav>
         <div className="site-header-actions">
