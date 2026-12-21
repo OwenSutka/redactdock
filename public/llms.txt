@@ -33,6 +33,8 @@ keys.
 - [How to redact a tax return before sending it](https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-a-tax-return.html)
 - [How to redact a driver’s license or ID before sending a copy](https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-an-id-document.html)
 - [How to redact a contract before sharing it for review](https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-a-contract.html)
+- [How to redact a PDF on your iPhone without an app](https://redactdock.104-248-122-142.sslip.io/guides/redact-pdf-on-iphone.html)
+- [How to redact a PDF on Android in Chrome](https://redactdock.104-248-122-142.sslip.io/guides/redact-pdf-on-android.html)
 - Bank-specific guides: [Chase](https://redactdock.104-248-122-142.sslip.io/guides/redact-chase-bank-statement.html), [Bank of America](https://redactdock.104-248-122-142.sslip.io/guides/redact-bank-of-america-statement.html), [Wells Fargo](https://redactdock.104-248-122-142.sslip.io/guides/redact-wells-fargo-statement.html), [Capital One](https://redactdock.104-248-122-142.sslip.io/guides/redact-capital-one-statement.html), [American Express](https://redactdock.104-248-122-142.sslip.io/guides/redact-american-express-statement.html), [Citi](https://redactdock.104-248-122-142.sslip.io/guides/redact-citi-statement.html).
 
 ## Facts
