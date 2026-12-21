@@ -200,3 +200,42 @@ test('redaction checker detects a text layer in a raw PDF and a clean result in 
   await expect(page.getByTestId('checker-result')).toContainText('2 pages');
   expect(writes).toEqual([]);
 });
+
+test('metadata remover inspects document properties and downloads a cleaned copy locally', async ({
+  page,
+}) => {
+  const doc = await PDFDocument.create();
+  doc.addPage();
+  doc.setTitle('Private notes');
+  doc.setAuthor('Jane Example');
+  doc.setCreator('Test Writer');
+  const original = Buffer.from(await doc.save());
+  const writes: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() !== 'GET') writes.push(`${request.method()} ${request.url()}`);
+  });
+
+  await page.goto('/pdf-metadata-remover');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Remove metadata from a PDF.');
+  await page.getByTestId('metadata-input').setInputFiles({
+    name: 'tagged.pdf',
+    mimeType: 'application/pdf',
+    buffer: original,
+  });
+  await expect(page.getByTestId('metadata-result')).toContainText('Private notes');
+  await expect(page.getByTestId('metadata-result')).toContainText('Jane Example');
+  await expect(page.getByTestId('metadata-result')).toContainText('Test Writer');
+
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download a copy with metadata removed' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('tagged-metadata-removed.pdf');
+  const cleaned = readFileSync(await download.path());
+  const output = await PDFDocument.load(cleaned, { updateMetadata: false });
+  expect(output.getTitle()).toBeUndefined();
+  expect(output.getAuthor()).toBeUndefined();
+  expect(output.getCreator()).toBeUndefined();
+  await expect(page.getByTestId('metadata-result')).toContainText('the metadata was cleared');
+  expect(writes).toEqual([]);
+});

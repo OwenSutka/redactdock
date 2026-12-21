@@ -12,6 +12,9 @@ const AppPage = lazy(() => import('./pages/AppPage').then((module) => ({ default
 const RedactionCheckerPage = lazy(() =>
   import('./pages/RedactionCheckerPage').then((module) => ({ default: module.RedactionCheckerPage })),
 );
+const PdfMetadataPage = lazy(() =>
+  import('./pages/PdfMetadataPage').then((module) => ({ default: module.PdfMetadataPage })),
+);
 
 function RouteView() {
   const pathname = usePathname();
@@ -31,6 +34,9 @@ function RouteView() {
       break;
     case '/redaction-checker':
       page = <RedactionCheckerPage />;
+      break;
+    case '/pdf-metadata-remover':
+      page = <PdfMetadataPage />;
       break;
     case '/checkout':
       page = <CheckoutPage />;

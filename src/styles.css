@@ -3791,6 +3791,54 @@ details[open] .faq-plus::after {
   line-height: 1.5;
 }
 
+.metadata-values {
+  display: grid;
+  gap: 0;
+  margin: 16px 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(244, 239, 228, 0.45);
+}
+
+.metadata-values > div {
+  display: grid;
+  grid-template-columns: minmax(86px, 0.28fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.metadata-values > div:first-child {
+  border-top: 0;
+}
+
+.metadata-values dt {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+.metadata-values dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.metadata-xmp {
+  margin: 8px 0 0 !important;
+  color: var(--ink-3) !important;
+  font-family: var(--font-mono);
+  font-size: 0.72rem !important;
+}
+
 .checker-section {
   margin-top: 46px;
 }
@@ -3958,6 +4006,11 @@ details[open] .faq-plus::after {
 
   .checker-result {
     padding: 21px 19px;
+  }
+
+  .metadata-values > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
   }
 
   .checker-cta {

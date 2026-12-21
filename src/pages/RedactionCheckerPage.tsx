@@ -304,9 +304,10 @@ export function RedactionCheckerPage() {
           <details>
             <summary>Does the checker inspect metadata?</summary>
             <p>
-              No. It counts extractable text. Use a metadata inspector if you also need to check title,
-              author, or XMP fields. RedactDock&rsquo;s export builds a fresh PDF, leaving the original
-              metadata behind.
+              No. It counts extractable text. Use the{' '}
+              <Link to="/pdf-metadata-remover">PDF metadata remover</Link> if you also need to inspect
+              or clear title, author, and XMP fields. RedactDock&rsquo;s export builds a fresh PDF,
+              leaving the original metadata behind.
             </p>
           </details>
         </section>

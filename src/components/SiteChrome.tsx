@@ -46,6 +46,7 @@ export function SiteFooter() {
           <Link to="/pricing">Pricing</Link>
           <Link to="/#how">How it works</Link>
           <Link to="/redaction-checker">Redaction checker</Link>
+          <Link to="/pdf-metadata-remover">PDF metadata remover</Link>
           <a href="/guides/">Redaction guides</a>
           <a href="/sample-bank-statement.pdf" download>
             Sample bank statement
