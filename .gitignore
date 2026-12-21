@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.env
+.env.*
+!.env.example
+.secrets/
+server/data/
+research/
+.memsearch/
+*.log
+.DS_Store
+Thumbs.db
