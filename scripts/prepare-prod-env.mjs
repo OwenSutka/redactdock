@@ -12,12 +12,18 @@ if (!existsSync(walletFile)) throw new Error('Generate the receiving wallet firs
 const { address } = JSON.parse(readFileSync(walletFile, 'utf8'));
 
 let adminToken = '';
+let existingStripePriceId = '';
 if (existsSync(envFile)) {
   const existing = readFileSync(envFile, 'utf8');
   const match = existing.match(/^ADMIN_TOKEN=(.+)$/m);
   if (match) adminToken = match[1].trim();
+  const priceMatch = existing.match(/^STRIPE_PRICE_ID=(.+)$/m);
+  if (priceMatch) existingStripePriceId = priceMatch[1].trim();
 }
 if (!adminToken) adminToken = randomBytes(32).toString('hex');
+const stripeKeyFile = join(secrets, 'stripe-secret.txt');
+const stripeKey = existsSync(stripeKeyFile) ? readFileSync(stripeKeyFile, 'utf8').trim() : '';
+const stripePriceId = process.env.STRIPE_PRICE_ID || existingStripePriceId || 'price_1Up1R1E3WjQ8bCHjNLQ3Km6d';
 
 const env = [
   'PORT=3101',
@@ -26,7 +32,8 @@ const env = [
   'PRICE_CENTS=1900',
   'DATA_DIR=/var/lib/redactdock',
   `ADMIN_TOKEN=${adminToken}`,
-  'STRIPE_SECRET_KEY=',
+  `STRIPE_SECRET_KEY=${stripeKey}`,
+  `STRIPE_PRICE_ID=${stripePriceId}`,
   'STRIPE_API_BASE=https://api.stripe.com',
   'CRYPTO_ENABLED=true',
   `CRYPTO_PAY_TO=${address}`,

@@ -40,7 +40,7 @@ Do not open `dist/index.html` directly; serve the app through Vite or the Node s
 ## Verify
 
 ```bash
-npm test          # 26 unit tests: detection, geometry, history, licenses, payments, API
+npm test          # 27 unit tests: detection, geometry, history, licenses, payments, API
 npm run build     # type-check + production bundle
 npm run test:e2e  # browser flow incl. real PDF download, free + Pro checkout (uses local Chrome)
 ```
@@ -57,7 +57,8 @@ Copy `.env.example` to `.env` and fill in only what you need:
 | `PRICE_CENTS` | One-time Pro price in cents (default `1900`). |
 | `DATA_DIR` | Where order/license state is stored (default `server/data`). |
 | `ADMIN_TOKEN` | Bearer token for `GET /api/admin/stats`. |
-| `STRIPE_SECRET_KEY` | Secret key for a merchant account dedicated to this business. When set, checkout creates a dynamic Stripe Checkout Session for `PRICE_CENTS`. |
+| `STRIPE_SECRET_KEY` | Secret key for this business. A restricted live key needs Checkout Sessions write plus Prices and Products read. |
+| `STRIPE_PRICE_ID` | Optional pre-created Stripe Price ID. When set, checkout uses that price; otherwise it creates dynamic `price_data` line items for `PRICE_CENTS`. |
 | `STRIPE_API_BASE` | Override for tests (default `https://api.stripe.com`). |
 | `CRYPTO_ENABLED`, `CRYPTO_PAY_TO` | Optional self-custodial USDC-on-Base fallback. Only a public receiving address belongs here, never a private key. |
 | `CRYPTO_RPC_URL`, `CRYPTO_MIN_CONFIRMATIONS`, `CRYPTO_ORDER_TTL_MINUTES` | USDC verification settings. |
@@ -67,7 +68,7 @@ If neither Stripe nor crypto is configured, the site still works and the checkou
 
 ### Payments
 
-- **Card:** `POST /api/orders {"provider":"stripe"}` creates a Checkout Session. Stripe redirects to `/checkout?session_id=...`; the server confirms the session directly with Stripe before issuing a license key. No webhook secret is required.
+- **Card:** `POST /api/orders {"provider":"stripe"}` creates a Checkout Session (using `STRIPE_PRICE_ID` when configured). Stripe redirects to `/checkout?session_id=...`; the server confirms the session directly with Stripe before issuing a license key. No webhook secret is required.
 - **USDC on Base:** `POST /api/orders {"provider":"crypto"}` returns a unique cent amount (for example `19.01 USDC`) and a receiving address. The server scans ERC-20 `Transfer` logs to that address and issues a license once the transfer has the configured confirmations.
 - **Licenses:** random `RD-XXXX-XXXX-XXXX-XXXX` keys. The browser stores its key in local storage; the server stores a SHA-256 hash for validation. Pro is a lifetime grant, not a subscription.
 

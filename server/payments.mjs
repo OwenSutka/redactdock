@@ -209,18 +209,26 @@ export async function createStripeOrder({ store, config, fetchImpl = fetch, now 
   }
   const orderId = store.newOrderId();
   const expiresAtSeconds = Math.floor(now() / 1000) + 30 * 60;
+  const lineItems = config.stripe.priceId
+    ? {
+        'line_items[0][quantity]': 1,
+        'line_items[0][price]': config.stripe.priceId,
+      }
+    : {
+        'line_items[0][quantity]': 1,
+        'line_items[0][price_data][currency]': 'usd',
+        'line_items[0][price_data][unit_amount]': config.priceCents,
+        'line_items[0][price_data][product_data][name]': config.planName,
+        'line_items[0][price_data][product_data][description]':
+          'One-time purchase. Unlimited pages, sensitive-data detection, and redact-all-matches.',
+      };
   const session = await stripeRequest(
     config,
     'POST',
     '/v1/checkout/sessions',
     {
       mode: 'payment',
-      'line_items[0][quantity]': 1,
-      'line_items[0][price_data][currency]': 'usd',
-      'line_items[0][price_data][unit_amount]': config.priceCents,
-      'line_items[0][price_data][product_data][name]': config.planName,
-      'line_items[0][price_data][product_data][description]':
-        'One-time purchase. Unlimited pages, sensitive-data detection, and redact-all-matches.',
+      ...lineItems,
       success_url: `${config.publicUrl}/checkout?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${config.publicUrl}/pricing?checkout=cancelled`,
       'metadata[order_id]': orderId,

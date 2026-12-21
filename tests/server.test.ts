@@ -187,6 +187,31 @@ describe('USDC on Base checkout', () => {
 });
 
 describe('Stripe card checkout', () => {
+  it('uses a configured Stripe Price ID and recognizes restricted live keys', async () => {
+    const config = makeConfig({
+      STRIPE_SECRET_KEY: 'rk_live_example',
+      STRIPE_PRICE_ID: 'price_existing_123',
+    });
+    expect(config.stripe).toMatchObject({ enabled: true, mode: 'live', priceId: 'price_existing_123' });
+    const store = new Store({ dataDir: config.dataDir });
+    let form: URLSearchParams | null = null;
+    const createFetch = async (_url: string, init: RequestInit) => {
+      form = new URLSearchParams(String(init.body));
+      return new Response(
+        JSON.stringify({
+          id: 'cs_test_price',
+          url: 'https://checkout.stripe.test/c/pay/cs_test_price',
+          expires_at: Math.floor(Date.now() / 1000) + 1800,
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      );
+    };
+    await createStripeOrder({ store, config, fetchImpl: createFetch as typeof fetch });
+    expect(form?.get('line_items[0][price]')).toBe('price_existing_123');
+    expect(form?.get('line_items[0][quantity]')).toBe('1');
+    expect(form?.get('line_items[0][price_data][unit_amount]')).toBeNull();
+  });
+
   it('creates a dynamic Checkout Session and issues Pro only after a verified payment', async () => {
     const config = makeConfig();
     const store = new Store({ dataDir: config.dataDir });

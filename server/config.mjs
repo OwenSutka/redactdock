@@ -23,6 +23,7 @@ export function loadConfig(env = process.env) {
   const publicUrl = (env.PUBLIC_URL || `http://127.0.0.1:${port}`).replace(/\/+$/, '');
   const priceCents = positiveInt(env.PRICE_CENTS, 1900, 'PRICE_CENTS');
   const stripeSecretKey = (env.STRIPE_SECRET_KEY || '').trim();
+  const stripePriceId = (env.STRIPE_PRICE_ID || '').trim();
   const cryptoPayTo = (env.CRYPTO_PAY_TO || '').trim();
   const cryptoEnabled = (env.CRYPTO_ENABLED || (cryptoPayTo ? 'true' : 'false')) === 'true';
   if (cryptoEnabled && !/^0x[0-9a-fA-F]{40}$/.test(cryptoPayTo)) {
@@ -51,7 +52,13 @@ export function loadConfig(env = process.env) {
     stripe: {
       enabled: stripeSecretKey.length > 0,
       secretKey: stripeSecretKey,
-      mode: stripeSecretKey.startsWith('sk_live_') ? 'live' : stripeSecretKey ? 'test' : 'off',
+      priceId: stripePriceId,
+      mode:
+        stripeSecretKey.startsWith('sk_live_') || stripeSecretKey.startsWith('rk_live_')
+          ? 'live'
+          : stripeSecretKey
+            ? 'test'
+            : 'off',
       apiBase: (env.STRIPE_API_BASE || 'https://api.stripe.com').replace(/\/+$/, ''),
     },
     crypto: {
