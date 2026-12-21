@@ -17,9 +17,29 @@ keys.
 - [Privacy Policy](https://redactdock.104-248-122-142.sslip.io/privacy)
 - [Sample bank statement](https://redactdock.104-248-122-142.sslip.io/sample-bank-statement.pdf): synthetic 4-page PDF for testing the tool.
 
+## Use-case pages
+- [Redact a bank statement online](https://redactdock.104-248-122-142.sslip.io/redact-bank-statement.html)
+- [Redact a PDF without uploading it](https://redactdock.104-248-122-142.sslip.io/redact-pdf-without-uploading.html)
+- [Free PDF redactor](https://redactdock.104-248-122-142.sslip.io/free-pdf-redactor.html)
+
+## Guides
+- [How to redact a bank statement without uploading it](https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-a-bank-statement.html)
+- [What to redact before sending a bank statement for a rental application](https://redactdock.104-248-122-142.sslip.io/guides/redact-bank-statement-for-rental-application.html)
+- [How to redact a PDF without Adobe Acrobat](https://redactdock.104-248-122-142.sslip.io/guides/redact-pdf-without-adobe.html)
+- [How to redact a PDF without uploading it (and verify it stayed private)](https://redactdock.104-248-122-142.sslip.io/guides/redact-pdf-without-uploading.html)
+- [How to redact a pay stub without hiding your income](https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-a-pay-stub.html)
+- [How to redact a tax return before sending it](https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-a-tax-return.html)
+- [How to redact a driver’s license or ID before sending a copy](https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-an-id-document.html)
+- [How to redact a contract before sharing it for review](https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-a-contract.html)
+- Bank-specific guides: [Chase](https://redactdock.104-248-122-142.sslip.io/guides/redact-chase-bank-statement.html), [Bank of America](https://redactdock.104-248-122-142.sslip.io/guides/redact-bank-of-america-statement.html), [Wells Fargo](https://redactdock.104-248-122-142.sslip.io/guides/redact-wells-fargo-statement.html), [Capital One](https://redactdock.104-248-122-142.sslip.io/guides/redact-capital-one-statement.html), [American Express](https://redactdock.104-248-122-142.sslip.io/guides/redact-american-express-statement.html), [Citi](https://redactdock.104-248-122-142.sslip.io/guides/redact-citi-statement.html).
+
 ## Facts
-- PDF processing happens exclusively in the browser.
-- Exported pages are rasterized; original text layers and metadata are not carried over.
-- Free exports have no watermark. No account is needed for the free tier.
-- Pro is a one-time purchase, not a subscription.
-- Source code: https://github.com/OwenSutka/redactdock
+- PDF processing happens exclusively in the browser; there is no PDF upload endpoint.
+- Exported pages are rasterized; original text layers, comments, attachments, and metadata are not carried over. Exports are not searchable.
+- Free exports have no watermark, require no account, and cover up to 2 pages with unlimited manual boxes.
+- Pro is a one-time $19 purchase, not a subscription: unlimited pages, automatic detection of SSN, card, IBAN, account/routing, DOB, email, and phone patterns, plus redact-all-matches.
+- Automatic detection and search need a PDF text layer. Scanned pages can be redacted manually.
+- After one online visit, a service worker caches the app shell and PDF engine so the full open–redact–export flow works offline as a PWA.
+- PDFs up to 150 MB. Password-protected PDFs must be unlocked first.
+- Payment options: Stripe Checkout (USD card) and USDC on Base.
+- Source code (MIT): https://github.com/OwenSutka/redactdock
