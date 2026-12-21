@@ -25,6 +25,7 @@ keys.
 - [Redact a PDF without uploading it](https://redactdock.104-248-122-142.sslip.io/redact-pdf-without-uploading.html)
 - [Free PDF redactor](https://redactdock.104-248-122-142.sslip.io/free-pdf-redactor.html)
 - [PDF redaction checker](https://redactdock.104-248-122-142.sslip.io/pdf-redaction-checker.html)
+- [Remove PDF metadata](https://redactdock.104-248-122-142.sslip.io/remove-pdf-metadata.html)
 
 ## Guides
 - [How to redact a bank statement without uploading it](https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-a-bank-statement.html)

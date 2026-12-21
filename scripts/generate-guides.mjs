@@ -1133,6 +1133,7 @@ function sitemap() {
     '/redact-pdf-without-uploading.html',
     '/free-pdf-redactor.html',
     '/pdf-redaction-checker.html',
+    '/remove-pdf-metadata.html',
   ];
   const urls = [
     ...staticPaths.map((path) => `${BASE}${path}`),

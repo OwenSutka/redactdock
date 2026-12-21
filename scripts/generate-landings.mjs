@@ -284,8 +284,68 @@ ${cta('Find out whether the text is really gone.', 'Free, local, no account. Try
 </div></section>`,
 });
 
+const metadataLanding = page({
+  path: '/remove-pdf-metadata.html',
+  title: 'Remove PDF Metadata — Free, Local, No Upload | RedactDock',
+  description:
+    'Remove author, title, producer, dates, and XMP metadata from a PDF in your browser. Free, no upload, no account. Keeps page content and works offline after one visit.',
+  body: `
+<section class="g-landing-hero">
+  <div>
+    <p class="g-kicker">FREE PDF METADATA REMOVER</p>
+    <h1>Remove PDF metadata. <em>Keep the file on your device.</em></h1>
+    <p class="g-landing-lede">Author names, company titles, software details, and creation dates can hide inside a PDF without showing on the page. Inspect and clear them in your browser — no upload, no account.</p>
+    <div class="g-landing-actions"><a class="g-btn" href="/pdf-metadata-remover">Open the metadata remover →</a><a class="g-landing-link" href="#what-it-removes">What it removes</a></div>
+    ${pills(['Clears the Info dictionary', 'Removes the XMP stream', 'No upload', 'Free, no account'])}
+  </div>
+  <figure class="g-landing-shot"><img src="/pdf-metadata-remover-screenshot.png" width="1280" height="900" alt="The RedactDock PDF metadata remover page, where a PDF can be inspected and cleaned locally."></figure>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">WHAT METADATA CAN REVEAL</p>
+  <h2>What the page does not show.</h2>
+  <p>A PDF has document properties beyond the visible page. They travel with the file when you email it, upload it to a portal, or post it online.</p>
+  <div class="g-landing-cols">
+    <div class="g-landing-card"><p class="g-kicker">PEOPLE &amp; PLACES</p><h3>Author and title</h3><p>Files made in Word or a PDF editor often keep the author name, company, title, and subject in the document properties.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">SOFTWARE &amp; HISTORY</p><h3>Creator, producer, dates</h3><p>Creator and producer identify the app that made the file. Created and modified dates can show when it was first written.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">XMP</p><h3>An extra metadata stream</h3><p>XMP is an XML format that can carry author, title, edit history, and other details. Cleaning the standard fields alone may not remove it.</p></div>
+  </div>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">HOW IT WORKS</p>
+  <h2>Remove PDF metadata in four steps</h2>
+  <ol class="g-steps">
+    <li><strong>Open the <a href="/pdf-metadata-remover">PDF metadata remover</a>.</strong> No account or install is needed.</li>
+    <li><strong>Choose a PDF</strong> or try the synthetic sample. The file is read inside your browser tab.</li>
+    <li><strong>Review the metadata found.</strong> Title, Author, Subject, Keywords, Creator, Producer, dates, and XMP presence are listed.</li>
+    <li><strong>Download a copy with metadata removed.</strong> The Info dictionary and XMP stream are cleared. Open the clean copy and check its properties before sharing it.</li>
+  </ol>
+</section>
+<section class="g-landing-section" id="what-it-removes">
+  <p class="g-kicker">SCOPE</p>
+  <h2>What it removes — and what it does not</h2>
+  <div class="g-landing-two">
+    <div class="g-landing-card"><p class="g-kicker">REMOVED</p><h3>Document properties</h3><p>Title, Author, Subject, Keywords, Creator, Producer, Created, Modified, other Info dictionary entries, and the XMP metadata stream.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">NOT REMOVED</p><h3>Page content</h3><p>Text, images, signatures, comments, attachments, and form fields stay. This is a metadata tool, not a redactor. Use <a href="/app">RedactDock</a> to hide visible details.</p></div>
+  </div>
+</section>
+${faq([
+  { q: 'Is the PDF uploaded to remove its metadata?', a: 'No. Inspecting the properties and creating the cleaned copy both happen in your browser. There is no upload request.' },
+  { q: 'Does removing metadata make a PDF safe to share?', a: 'No. The page can still show names, account numbers, or signatures. Metadata removal only clears document properties. Use a real redaction and review every page before sharing.' },
+  { q: 'What about comments, attachments, or hidden text?', a: 'They are not removed by this tool. RedactDock’s flattened export rebuilds each page as a new image, so the original text layer, comments, and attachments are not carried into the new PDF.' },
+  { q: 'What is XMP metadata?', a: 'XMP is an XML metadata format that can hold author, copyright, title, edit history, and other information. This tool deletes the document’s XMP metadata stream as well as its common Info dictionary fields.' },
+])}
+${cta('Clean the document properties.', 'Free, local, no account. Then use the redaction checker to see if any selectable text remains.', 'Open the metadata remover')}
+<section class="g-more"><h2>Related free tools</h2><div class="g-more-grid">
+<a class="g-more-card" href="/pdf-redaction-checker.html"><strong>PDF redaction checker</strong><span>See whether a PDF still contains selectable text</span></a>
+<a class="g-more-card" href="/redact-pdf-without-uploading.html"><strong>Redact a PDF without uploading it</strong><span>Remove visible details, not just properties</span></a>
+<a class="g-more-card" href="/guides/redact-pdf-without-uploading.html"><strong>How to verify a redaction</strong><span>Check the text layer and review the pages</span></a>
+<a class="g-more-card" href="/guides/"><strong>All redaction guides</strong><span>Bank statements, documents, phones, and more</span></a>
+</div></section>`,
+});
+
 await writeFile(join(root, 'public', 'redact-bank-statement.html'), bankStatement);
 await writeFile(join(root, 'public', 'redact-pdf-without-uploading.html'), withoutUpload);
 await writeFile(join(root, 'public', 'free-pdf-redactor.html'), freeRedactor);
 await writeFile(join(root, 'public', 'pdf-redaction-checker.html'), checkerLanding);
-console.log('Generated 4 use-case landing pages.');
+await writeFile(join(root, 'public', 'remove-pdf-metadata.html'), metadataLanding);
+console.log('Generated 5 use-case landing pages.');

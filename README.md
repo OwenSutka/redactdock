@@ -6,6 +6,8 @@ Privacy-first PDF redaction that runs entirely in the browser. Your PDF is never
 
 **Redaction checker:** <https://redactdock.104-248-122-142.sslip.io/redaction-checker>
 
+**PDF metadata remover:** <https://redactdock.104-248-122-142.sslip.io/pdf-metadata-remover>
+
 ![RedactDock redactor editing a synthetic bank statement](public/redactor-screenshot.png)
 
 ## What it does
@@ -16,6 +18,7 @@ Privacy-first PDF redaction that runs entirely in the browser. Your PDF is never
 - **No document uploads:** rendering, text extraction, search, redaction and export all happen in the browser. The server only handles orders, payment verification and license keys.
 - **Works offline as a PWA:** after one online visit, a service worker caches the app shell, PDF engine, fonts, and guides. Redacting and exporting continue without a network connection.
 - **Redaction reality checker:** a free local page that reads a PDF's text layer and reports whether selectable text remains — showing only counts and page numbers. A synthetic sample that looks redacted but still contains text is included for trying it.
+- **PDF metadata remover:** inspect Title, Author, Creator, Producer, dates, and XMP presence, then download a locally rebuilt copy with the Info dictionary and XMP stream cleared. It removes document properties only, not page content, comments, or attachments.
 
 ## Stack
 
@@ -46,9 +49,9 @@ Do not open `dist/index.html` directly; serve the app through Vite or the Node s
 ## Verify
 
 ```bash
-npm test          # 29 unit tests: detection, geometry, history, licenses, payments, API, checker
+npm test          # 31 unit tests: detection, geometry, licenses, payments, API, checker, metadata
 npm run build     # type-check + production bundle
-npm run test:e2e  # 4 browser flows incl. real PDF download, Pro checkout, and the redaction checker (uses local Chrome)
+npm run test:e2e  # 5 browser flows incl. real PDF download, Pro checkout, checker, metadata remover (uses local Chrome)
 ```
 
 The browser suite starts a mock Stripe API and the real app server on local ports. It verifies that exported PDFs contain zero extractable text and that the Pro flow unlocks the license after a confirmed payment.
