@@ -14,6 +14,8 @@ research/
 public/pdfjs/
 .deploy/
 *.tgz
+STATE.md
+BUSINESS_SPEC.md
 *.log
 .DS_Store
 Thumbs.db

@@ -4,7 +4,14 @@ import { fileURLToPath } from 'node:url';
 
 export function loadEnvFile(file = join(dirname(fileURLToPath(import.meta.url)), '..', '.env')) {
   if (!existsSync(file)) return;
-  const text = readFileSync(file, 'utf8');
+  let text;
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch (error) {
+    // Managed services inject the same variables through their environment.
+    if (error && (error.code === 'EACCES' || error.code === 'EPERM')) return;
+    throw error;
+  }
   for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line || line.startsWith('#') || !line.includes('=')) continue;
