@@ -153,3 +153,43 @@ test('free scan explains the upsell, then card checkout unlocks Pro, auto-redact
   await page.reload();
   await expect(page.getByText('Pro unlocked').first()).toBeVisible();
 });
+
+test('redaction checker detects a text layer in a raw PDF and a clean result in a flattened export', async ({
+  page,
+}) => {
+  const writes: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() !== 'GET') writes.push(`${request.method()} ${request.url()}`);
+  });
+
+  await page.goto('/redaction-checker');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Is your PDF redaction actually real?',
+  );
+  await page.getByTestId('checker-input').setInputFiles(join(FIXTURES, 'two-page-statement.pdf'));
+  await expect(page.getByTestId('checker-result')).toContainText(
+    'This PDF still contains selectable text.',
+  );
+  await expect(page.getByTestId('checker-result')).toContainText('2 of 2 pages');
+
+  await page.goto('/app');
+  await page.getByTestId('pdf-input').setInputFiles(join(FIXTURES, 'two-page-statement.pdf'));
+  await waitForPageCanvas(page);
+  await drawBox(page, 0.19, 0.185, 0.38, 0.25);
+  await expect(page.getByTestId('redaction-count')).toHaveText('1');
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByTestId('export-button').click(),
+  ]);
+  const exported = readFileSync(await download.path());
+
+  await page.goto('/redaction-checker');
+  await page.getByTestId('checker-input').setInputFiles({
+    name: 'two-page-statement-redacted.pdf',
+    mimeType: 'application/pdf',
+    buffer: exported,
+  });
+  await expect(page.getByTestId('checker-result')).toContainText('No extractable text found.');
+  await expect(page.getByTestId('checker-result')).toContainText('2 pages');
+  expect(writes).toEqual([]);
+});

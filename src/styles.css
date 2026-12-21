@@ -3634,6 +3634,328 @@ details[open] .faq-plus::after {
   }
 }
 
+.checker-main {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 54px 24px 80px;
+}
+
+.checker-hero {
+  margin-bottom: 26px;
+}
+
+.checker-hero .eyebrow,
+.checker-result .eyebrow,
+.checker-card .eyebrow {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  margin-bottom: 12px;
+}
+
+.checker-hero h1 {
+  max-width: 790px;
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 7vw, 4.4rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.checker-hero > p:not(.eyebrow) {
+  max-width: 720px;
+  margin-bottom: 12px;
+  color: var(--ink-3);
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.checker-hero .checker-privacy {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+}
+
+.checker-drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 220px;
+  padding: 28px 22px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 20px 45px -35px rgba(16, 35, 29, 0.5);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.checker-drop:hover,
+.checker-drop.is-over {
+  border-color: var(--accent);
+  background: #fff9f2;
+  transform: translateY(-1px);
+}
+
+.checker-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checker-drop-icon {
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.checker-drop strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.checker-drop > span:last-child {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.checker-result {
+  margin-top: 18px;
+  padding: 25px 26px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.checker-result--text {
+  border-left-color: var(--accent);
+}
+
+.checker-result--clean {
+  border-left-color: var(--green);
+}
+
+.checker-result--error {
+  border-left-color: var(--red);
+}
+
+.checker-result h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.checker-result p:not(.eyebrow):not(.checker-result-meta) {
+  max-width: 760px;
+  margin-bottom: 17px;
+  color: var(--ink-3);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.checker-result .result-actions {
+  margin: 18px 0 12px;
+}
+
+.checker-result-meta {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  line-height: 1.5;
+}
+
+.checker-section {
+  margin-top: 46px;
+}
+
+.checker-section > h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.checker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.checker-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--white);
+}
+
+.checker-card .eyebrow {
+  margin-bottom: 10px;
+  font-size: 0.6rem;
+}
+
+.checker-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.checker-card p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.68;
+}
+
+.checker-list,
+.checker-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checker-list {
+  display: grid;
+  gap: 10px;
+}
+
+.checker-list li {
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink);
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.6);
+  color: var(--ink-3);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.checker-list strong {
+  color: var(--ink);
+}
+
+.checker-steps {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 26px;
+  counter-reset: checkerstep;
+}
+
+.checker-steps li {
+  position: relative;
+  padding: 12px 16px 12px 50px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink-3);
+  counter-increment: checkerstep;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.checker-steps li::before {
+  position: absolute;
+  left: 15px;
+  top: 12px;
+  content: counter(checkerstep, decimal-leading-zero);
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.checker-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 26px 28px;
+  border-radius: 17px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.checker-cta h2 {
+  margin: 0 0 6px;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.8vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.checker-cta p {
+  margin: 0;
+  color: rgba(244, 239, 228, 0.65);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.checker-cta .btn {
+  flex-shrink: 0;
+}
+
+.checker-faq details {
+  border-top: 1px solid var(--line);
+}
+
+.checker-faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.checker-faq summary {
+  padding: 15px 0;
+  cursor: pointer;
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+
+.checker-faq details p {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.68;
+}
+
+@media (max-width: 720px) {
+  .checker-main {
+    padding: 38px 20px 64px;
+  }
+
+  .checker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checker-result {
+    padding: 21px 19px;
+  }
+
+  .checker-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 22px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

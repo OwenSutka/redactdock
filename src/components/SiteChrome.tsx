@@ -44,6 +44,7 @@ export function SiteFooter() {
           <Link to="/app">Redact a PDF</Link>
           <Link to="/pricing">Pricing</Link>
           <Link to="/#how">How it works</Link>
+          <Link to="/redaction-checker">Redaction checker</Link>
           <a href="/guides/">Redaction guides</a>
           <a href="/sample-bank-statement.pdf" download>
             Sample bank statement

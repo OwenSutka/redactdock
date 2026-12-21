@@ -9,6 +9,9 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { PricingPage } from './pages/PricingPage';
 
 const AppPage = lazy(() => import('./pages/AppPage').then((module) => ({ default: module.AppPage })));
+const RedactionCheckerPage = lazy(() =>
+  import('./pages/RedactionCheckerPage').then((module) => ({ default: module.RedactionCheckerPage })),
+);
 
 function RouteView() {
   const pathname = usePathname();
@@ -25,6 +28,9 @@ function RouteView() {
       break;
     case '/about':
       page = <AboutPage />;
+      break;
+    case '/redaction-checker':
+      page = <RedactionCheckerPage />;
       break;
     case '/checkout':
       page = <CheckoutPage />;

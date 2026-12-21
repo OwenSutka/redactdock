@@ -694,7 +694,7 @@ function header(active = '') {
 function footer() {
   return `<footer class="g-footer"><div class="g-footer-in">
   <span>© ${new Date().getFullYear()} RedactDock. No trackers. No document uploads.</span>
-  <span><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://listicle.fulinlabs.com/tools/redactdock">Listed on Listicle</a></span>
+  <span><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a><a href="/redaction-checker">Reality checker</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://listicle.fulinlabs.com/tools/redactdock">Listed on Listicle</a></span>
 </div></footer>`;
 }
 
@@ -797,6 +797,7 @@ function sitemap() {
     '/app',
     '/pricing',
     '/about',
+    '/redaction-checker',
     '/privacy',
     '/terms',
     '/refunds',
