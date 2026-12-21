@@ -1,0 +1,23 @@
+# RedactDock
+
+> Private, in-browser PDF redaction. Your PDF never leaves your device.
+
+RedactDock is a browser-based PDF redactor. Users draw black boxes over sensitive
+content and export a new PDF whose pages are re-rendered as images with the boxes
+burned in. No PDF, page image, filename, or extracted text is uploaded to the
+server. The hosted server only handles orders, payment verification, and license
+keys.
+
+## Key pages
+- [Homepage](https://redactdock.104-248-122-142.sslip.io/): product overview, how it works, and privacy architecture.
+- [Redactor](https://redactdock.104-248-122-142.sslip.io/app): the browser-local PDF redaction tool.
+- [Pricing](https://redactdock.104-248-122-142.sslip.io/pricing): Free (manual redaction, PDFs up to 2 pages) and Pro ($19 one-time: unlimited pages, automatic detection, redact-all-matches).
+- [Privacy Policy](https://redactdock.104-248-122-142.sslip.io/privacy)
+- [Sample bank statement](https://redactdock.104-248-122-142.sslip.io/sample-bank-statement.pdf): synthetic 4-page PDF for testing the tool.
+
+## Facts
+- PDF processing happens exclusively in the browser.
+- Exported pages are rasterized; original text layers and metadata are not carried over.
+- Free exports have no watermark. No account is needed for the free tier.
+- Pro is a one-time purchase, not a subscription.
+- Source code: https://github.com/OwenSutka/redactdock

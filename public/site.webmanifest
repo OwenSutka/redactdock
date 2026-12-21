@@ -1,0 +1,17 @@
+{
+  "name": "RedactDock",
+  "short_name": "RedactDock",
+  "description": "Private, in-browser PDF redaction. Nothing is uploaded.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#10231d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

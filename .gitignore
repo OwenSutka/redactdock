@@ -11,6 +11,9 @@ blob-report/
 server/data/
 research/
 .memsearch/
+public/pdfjs/
+.deploy/
+*.tgz
 *.log
 .DS_Store
 Thumbs.db
