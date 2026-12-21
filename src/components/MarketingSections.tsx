@@ -160,6 +160,11 @@ const FAQS = [
       'Standard PDFs up to 150 MB. Password-protected PDFs must have their password removed first. Very large, image-heavy PDFs take longer to export because each page is re-rendered at full resolution in your browser.',
   },
   {
+    question: 'Can I use it offline?',
+    answer:
+      'Yes. After one online visit, RedactDock caches its app shell, PDF engine, and fonts in your browser via a service worker. Disconnect and keep redacting — opening, redacting, and exporting do not need a network connection. Your PDF data is still never uploaded.',
+  },
+  {
     question: 'Is redacting a document with this tool legally sufficient?',
     answer:
       'RedactDock produces a flattened visual redaction, but you are responsible for checking every page of the exported file before sharing it and for any legal, contractual, or regulatory requirements that apply to you. When in doubt, have a qualified professional review the document.',

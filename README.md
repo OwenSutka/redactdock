@@ -10,6 +10,7 @@ Privacy-first PDF redaction that runs entirely in the browser. Your PDF is never
 - **Pro — $19 once:** unlimited pages, automatic detection for SSNs, account/routing numbers, card numbers, IBANs, emails, phone numbers and dates of birth, plus redact-every-match for any name, address or term across all pages.
 - **Real redaction:** exported pages are re-rendered as images with the boxes burned in and wrapped in a fresh PDF. The original text layer, hidden metadata, comments and attachments are not copied into the output.
 - **No document uploads:** rendering, text extraction, search, redaction and export all happen in the browser. The server only handles orders, payment verification and license keys.
+- **Works offline as a PWA:** after one online visit, a service worker caches the app shell, PDF engine, fonts, and guides. Redacting and exporting continue without a network connection.
 
 ## Stack
 

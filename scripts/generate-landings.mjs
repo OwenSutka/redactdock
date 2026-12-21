@@ -164,7 +164,7 @@ const withoutUpload = page({
 ${faq([
   { q: 'Is browser-based redaction really private?', a: 'With RedactDock, the PDF is processed in your tab and no upload request is made. You do not have to take our word for it: open DevTools, watch the Network tab, read the source, or disconnect the internet after the page loads.' },
   { q: 'Do I need to create an account?', a: 'No account is needed for the free tier. If you buy Pro, your license key is stored in this browser and can be copied to another browser. We do not collect your email.' },
-  { q: 'Can I use it offline?', a: 'Once the page and its PDF engine assets are loaded, opening, redacting, and exporting do not need network access. If you load a new PDF after going offline without having opened one before, refresh while online once.' },
+  { q: 'Can I use it offline?', a: 'Yes. After one online visit, a service worker caches the app shell and PDF engine in your browser. Disconnect and keep opening, redacting, and exporting — no network connection is needed for document processing, and no PDF data is transmitted.' },
   { q: 'What files are supported?', a: 'Standard PDFs up to 150 MB. Password-protected PDFs must be unlocked first. Scanned pages can be redacted with manual boxes; automatic detection needs the PDF text layer.' },
 ])}
 ${cta('Redact without uploading.', 'Free up to 2 pages. No account, no watermark. Pro is $19 once for unlimited pages and automatic detection.')}

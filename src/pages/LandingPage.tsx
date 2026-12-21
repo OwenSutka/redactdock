@@ -110,6 +110,9 @@ export function LandingPage() {
                 <li>
                   <span className="tick">✓</span> No watermark
                 </li>
+                <li>
+                  <span className="tick">✓</span> Works offline
+                </li>
               </ul>
             </div>
 
@@ -194,8 +197,8 @@ export function LandingPage() {
             <span>for unlimited pages and auto-detection</span>
           </div>
           <div className="proof-item">
-            <strong>100%</strong>
-            <span>in-browser processing, end to end</span>
+            <strong>Offline</strong>
+            <span>after one visit — the PDF engine is cached locally</span>
           </div>
         </section>
 
@@ -329,6 +332,13 @@ export function LandingPage() {
                       </a>
                       , so you don&apos;t have to take our word for it.
                     </span>
+                  </div>
+                </li>
+                <li>
+                  <span className="privacy-check">✓</span>
+                  <div>
+                    <strong>Works without Wi-Fi.</strong>
+                    <span>After one online visit, the app shell, PDF engine, and fonts are cached so redacting and exporting continue offline.</span>
                   </div>
                 </li>
               </ul>
