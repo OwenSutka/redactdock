@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Redaction Checker — Check If a PDF Is Really Redacted | RedactDock</title>
+<meta name="description" content="Free local checker: see whether a PDF still contains selectable text, page by page. No upload, no account. Learn why a black box can leave the original words in the file.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://redactdock.104-248-122-142.sslip.io/pdf-redaction-checker.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/guides/guide.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF Redaction Checker — Check If a PDF Is Really Redacted | RedactDock">
+<meta property="og:description" content="Free local checker: see whether a PDF still contains selectable text, page by page. No upload, no account. Learn why a black box can leave the original words in the file.">
+<meta property="og:url" content="https://redactdock.104-248-122-142.sslip.io/pdf-redaction-checker.html">
+<meta property="og:image" content="https://redactdock.104-248-122-142.sslip.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="g-header"><div class="g-header-in">
+  <a class="g-logo" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#10231d"/><path d="M9 7.5h10.2l4.3 4.4V24.5H9z" fill="#f5f0e5"/><path d="M19.2 7.5v4.4h4.3" fill="#d9e0d8"/><rect x="11.8" y="15" width="9.5" height="3.2" rx=".8" fill="#ff6b3d"/><rect x="11.8" y="20.2" width="6.4" height="1.6" rx=".8" fill="#10231d" opacity=".55"/></svg><span>RedactDock</span></a>
+  <nav class="g-nav" aria-label="Primary"><a href="/">Home</a><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a></nav>
+  <a class="g-cta" href="/app">Redact a PDF — free</a>
+</div></header>
+<main class="g-landing-main">
+
+<section class="g-landing-hero">
+  <div>
+    <p class="g-kicker">FREE PDF REDACTION CHECKER</p>
+    <h1>Check if a PDF is <em>really redacted.</em></h1>
+    <p class="g-landing-lede">A black box can hide text on screen while leaving the words in the file. Run this free checker to see whether selectable text remains — page by page — without uploading your PDF.</p>
+    <div class="g-landing-actions"><a class="g-btn" href="/redaction-checker">Open the free checker →</a><a class="g-landing-link" href="/guides/redact-pdf-without-uploading.html">Why verification matters</a></div>
+    <ul class="g-pill-row"><li>Runs in your browser</li><li>Shows text count and pages</li><li>No upload or account</li><li>Never displays your text</li></ul>
+  </div>
+  <figure class="g-landing-shot"><img src="/redaction-checker-screenshot.png" width="1280" height="900" alt="The RedactDock redaction reality checker page, where a PDF can be checked locally for selectable text."></figure>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">WHAT IT TELLS YOU</p>
+  <h2>See what is still inside the PDF.</h2>
+  <div class="g-landing-cols">
+    <div class="g-landing-card"><p class="g-kicker">TEXT LAYER</p><h3>Counts the characters</h3><p>The checker reads the PDF’s text layer locally and reports how many non-whitespace characters it finds.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">PAGE BY PAGE</p><h3>Names the pages</h3><p>It lists exactly which pages still contain selectable text, so you know where to look.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">NO UPLOAD</p><h3>Stays in your browser</h3><p>PDF.js parses the file in the tab. The checker shows counts and page numbers only — never the extracted text.</p></div>
+  </div>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">WHY IT HAPPENS</p>
+  <h2>A black rectangle is not always a redaction.</h2>
+  <p>Many editors draw a rectangle as an annotation on top of the page. The original characters can stay underneath: select-all can copy them, search can find them, and deleting the shape can bring them back. That is why a PDF can look redacted and still fail this check.</p>
+  <div class="g-landing-two">
+    <div class="g-landing-card"><p class="g-kicker">LOOKS HIDDEN</p><h3>A shape on top</h3><p>The text layer is still there. The checker reports selectable text and its pages.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">ACTUALLY REMOVED</p><h3>Flattened export</h3><p>RedactDock re-renders each page with boxes burned into the image and builds a new PDF. The original text and metadata are not copied over.</p></div>
+  </div>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">HOW TO USE IT</p>
+  <h2>Check a PDF in seconds</h2>
+  <ol class="g-steps">
+    <li><strong>Open the <a href="/redaction-checker">redaction checker</a>.</strong> No account is needed.</li>
+    <li><strong>Choose the PDF</strong> or try the included fake-redaction sample. It looks redacted but still contains the account number.</li>
+    <li><strong>Read the result.</strong> &ldquo;Selectable text found&rdquo; means the text layer is present. &ldquo;No extractable text found&rdquo; means the file has no text layer — the usual result after flattening or scanning.</li>
+    <li><strong>If text remains,</strong> <a href="/app">redact the PDF in RedactDock</a>, export the flattened copy, and run the checker on that export.</li>
+  </ol>
+</section>
+<section class="g-landing-section g-landing-faq" id="faq"><p class="g-kicker">COMMON QUESTIONS</p><h2>Quick answers</h2><details><summary>Is the PDF uploaded to check it?</summary><p>No. The file is read with PDF.js inside your browser tab. The checker sends no document data to a server and only shows a text count and page numbers.</p></details><details><summary>Does “no extractable text” mean the PDF is safe?</summary><p>No. It means there is no selectable text layer; the file may be scanned or flattened. You still need to inspect every page to confirm the right details are hidden and the right ones remain visible.</p></details><details><summary>Does the checker inspect metadata or images?</summary><p>It counts text only. It does not check PDF metadata, hidden attachments, or text inside images (OCR). RedactDock’s flattened export avoids copying original metadata, and every page should still be reviewed before sharing.</p></details><details><summary>Can I check a scanned PDF?</summary><p>Yes, but a scan normally has no text layer, so the checker cannot tell whether visible details were covered. It will report no extractable text even if the scan shows sensitive information. Review the images yourself.</p></details></section>
+<div class="g-landing-cta"><div><h2>Find out whether the text is really gone.</h2><p>Free, local, no account. Try the included sample if you do not have a PDF handy.</p></div><a class="g-btn" href="/app">Redact a PDF — free →</a></div>
+<section class="g-more"><h2>Related</h2><div class="g-more-grid">
+<a class="g-more-card" href="/guides/redact-pdf-without-uploading.html"><strong>How to redact a PDF without uploading it</strong><span>Verify that the text is gone</span></a>
+<a class="g-more-card" href="/redact-bank-statement.html"><strong>Redact a bank statement privately</strong><span>What to hide and what to keep</span></a>
+<a class="g-more-card" href="/free-pdf-redactor.html"><strong>Free PDF redactor</strong><span>No upload, no watermark, no account</span></a>
+<a class="g-more-card" href="/guides/"><strong>All redaction guides</strong><span>Bank statements, documents, phones, and more</span></a>
+</div></section>
+</main>
+<footer class="g-footer"><div class="g-footer-in">
+  <span>© 2026 RedactDock. No trackers. No document uploads.</span>
+  <span><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a><a href="/redaction-checker">Reality checker</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://listicle.fulinlabs.com/tools/redactdock">Listed on Listicle</a></span>
+</div></footer>
+</body>
+</html>

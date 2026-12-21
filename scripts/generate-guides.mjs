@@ -915,6 +915,7 @@ function sitemap() {
     '/redact-bank-statement.html',
     '/redact-pdf-without-uploading.html',
     '/free-pdf-redactor.html',
+    '/pdf-redaction-checker.html',
   ];
   const urls = [
     ...staticPaths.map((path) => `${BASE}${path}`),

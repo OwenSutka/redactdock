@@ -225,7 +225,67 @@ ${cta('Try the free PDF redactor.', 'No upload, no account, no watermark. Upgrad
 </div></section>`,
 });
 
+const checkerLanding = page({
+  path: '/pdf-redaction-checker.html',
+  title: 'PDF Redaction Checker — Check If a PDF Is Really Redacted | RedactDock',
+  description:
+    'Free local checker: see whether a PDF still contains selectable text, page by page. No upload, no account. Learn why a black box can leave the original words in the file.',
+  body: `
+<section class="g-landing-hero">
+  <div>
+    <p class="g-kicker">FREE PDF REDACTION CHECKER</p>
+    <h1>Check if a PDF is <em>really redacted.</em></h1>
+    <p class="g-landing-lede">A black box can hide text on screen while leaving the words in the file. Run this free checker to see whether selectable text remains — page by page — without uploading your PDF.</p>
+    <div class="g-landing-actions"><a class="g-btn" href="/redaction-checker">Open the free checker →</a><a class="g-landing-link" href="/guides/redact-pdf-without-uploading.html">Why verification matters</a></div>
+    ${pills(['Runs in your browser', 'Shows text count and pages', 'No upload or account', 'Never displays your text'])}
+  </div>
+  <figure class="g-landing-shot"><img src="/redaction-checker-screenshot.png" width="1280" height="900" alt="The RedactDock redaction reality checker page, where a PDF can be checked locally for selectable text."></figure>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">WHAT IT TELLS YOU</p>
+  <h2>See what is still inside the PDF.</h2>
+  <div class="g-landing-cols">
+    <div class="g-landing-card"><p class="g-kicker">TEXT LAYER</p><h3>Counts the characters</h3><p>The checker reads the PDF’s text layer locally and reports how many non-whitespace characters it finds.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">PAGE BY PAGE</p><h3>Names the pages</h3><p>It lists exactly which pages still contain selectable text, so you know where to look.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">NO UPLOAD</p><h3>Stays in your browser</h3><p>PDF.js parses the file in the tab. The checker shows counts and page numbers only — never the extracted text.</p></div>
+  </div>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">WHY IT HAPPENS</p>
+  <h2>A black rectangle is not always a redaction.</h2>
+  <p>Many editors draw a rectangle as an annotation on top of the page. The original characters can stay underneath: select-all can copy them, search can find them, and deleting the shape can bring them back. That is why a PDF can look redacted and still fail this check.</p>
+  <div class="g-landing-two">
+    <div class="g-landing-card"><p class="g-kicker">LOOKS HIDDEN</p><h3>A shape on top</h3><p>The text layer is still there. The checker reports selectable text and its pages.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">ACTUALLY REMOVED</p><h3>Flattened export</h3><p>RedactDock re-renders each page with boxes burned into the image and builds a new PDF. The original text and metadata are not copied over.</p></div>
+  </div>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">HOW TO USE IT</p>
+  <h2>Check a PDF in seconds</h2>
+  <ol class="g-steps">
+    <li><strong>Open the <a href="/redaction-checker">redaction checker</a>.</strong> No account is needed.</li>
+    <li><strong>Choose the PDF</strong> or try the included fake-redaction sample. It looks redacted but still contains the account number.</li>
+    <li><strong>Read the result.</strong> &ldquo;Selectable text found&rdquo; means the text layer is present. &ldquo;No extractable text found&rdquo; means the file has no text layer — the usual result after flattening or scanning.</li>
+    <li><strong>If text remains,</strong> <a href="/app">redact the PDF in RedactDock</a>, export the flattened copy, and run the checker on that export.</li>
+  </ol>
+</section>
+${faq([
+  { q: 'Is the PDF uploaded to check it?', a: 'No. The file is read with PDF.js inside your browser tab. The checker sends no document data to a server and only shows a text count and page numbers.' },
+  { q: 'Does “no extractable text” mean the PDF is safe?', a: 'No. It means there is no selectable text layer; the file may be scanned or flattened. You still need to inspect every page to confirm the right details are hidden and the right ones remain visible.' },
+  { q: 'Does the checker inspect metadata or images?', a: 'It counts text only. It does not check PDF metadata, hidden attachments, or text inside images (OCR). RedactDock’s flattened export avoids copying original metadata, and every page should still be reviewed before sharing.' },
+  { q: 'Can I check a scanned PDF?', a: 'Yes, but a scan normally has no text layer, so the checker cannot tell whether visible details were covered. It will report no extractable text even if the scan shows sensitive information. Review the images yourself.' },
+])}
+${cta('Find out whether the text is really gone.', 'Free, local, no account. Try the included sample if you do not have a PDF handy.')}
+<section class="g-more"><h2>Related</h2><div class="g-more-grid">
+<a class="g-more-card" href="/guides/redact-pdf-without-uploading.html"><strong>How to redact a PDF without uploading it</strong><span>Verify that the text is gone</span></a>
+<a class="g-more-card" href="/redact-bank-statement.html"><strong>Redact a bank statement privately</strong><span>What to hide and what to keep</span></a>
+<a class="g-more-card" href="/free-pdf-redactor.html"><strong>Free PDF redactor</strong><span>No upload, no watermark, no account</span></a>
+<a class="g-more-card" href="/guides/"><strong>All redaction guides</strong><span>Bank statements, documents, phones, and more</span></a>
+</div></section>`,
+});
+
 await writeFile(join(root, 'public', 'redact-bank-statement.html'), bankStatement);
 await writeFile(join(root, 'public', 'redact-pdf-without-uploading.html'), withoutUpload);
 await writeFile(join(root, 'public', 'free-pdf-redactor.html'), freeRedactor);
-console.log('Generated 3 use-case landing pages.');
+await writeFile(join(root, 'public', 'pdf-redaction-checker.html'), checkerLanding);
+console.log('Generated 4 use-case landing pages.');
