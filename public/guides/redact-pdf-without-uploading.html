@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to redact a PDF without uploading it (and verify it stayed private) — RedactDock</title>
+<meta name="description" content="Why most online redaction tools see your files, how in-browser redaction avoids that, and a 30-second test you can run yourself.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://redactdock.104-248-122-142.sslip.io/guides/redact-pdf-without-uploading.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/guides/guide.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to redact a PDF without uploading it (and verify it stayed private) — RedactDock">
+<meta property="og:description" content="Why most online redaction tools see your files, how in-browser redaction avoids that, and a 30-second test you can run yourself.">
+<meta property="og:url" content="https://redactdock.104-248-122-142.sslip.io/guides/redact-pdf-without-uploading.html">
+<meta property="og:image" content="https://redactdock.104-248-122-142.sslip.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="g-header"><div class="g-header-in">
+  <a class="g-logo" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#10231d"/><path d="M9 7.5h10.2l4.3 4.4V24.5H9z" fill="#f5f0e5"/><path d="M19.2 7.5v4.4h4.3" fill="#d9e0d8"/><rect x="11.8" y="15" width="9.5" height="3.2" rx=".8" fill="#ff6b3d"/><rect x="11.8" y="20.2" width="6.4" height="1.6" rx=".8" fill="#10231d" opacity=".55"/></svg><span>RedactDock</span></a>
+  <nav class="g-nav" aria-label="Primary">
+    <a href="/">Home</a><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/" aria-current="page">Guides</a>
+  </nav>
+  <a class="g-cta" href="/app">Redact a PDF — free</a>
+</div></header>
+<main class="g-main">
+  <a class="g-breadcrumb" href="/guides/">← All guides</a>
+  <header class="g-hero">
+    <p class="g-kicker">Privacy · 7 min read</p>
+    <h1>How to redact a PDF without uploading it — and verify it stayed private</h1>
+    <p class="g-lede">If a PDF contains a bank statement, an ID, or a client contract, the safest upload is the one that never happens. Modern browsers can do the whole job locally. Here is how to check that yours does.</p>
+    <p class="g-meta">Updated December 21, 2026 · RedactDock</p>
+  </header>
+  <div class="g-body">
+<h2>What “upload” really means</h2>
+<p>When you pick a file in a typical online tool, the page sends it over HTTPS to a server, waits for that server to process it, then offers a download. The transfer is encrypted in transit, but the file still sits on someone else’s machine at the end of it. Retention policies vary, and so do the security practices of the people running the service.</p>
+<p>For a public brochure that may be fine. For a document you would not email to a stranger, local processing removes that step entirely.</p>
+<h2>How browser-local redaction works</h2>
+<p>A browser can render PDFs to a canvas and read their text layer without sending anything anywhere. RedactDock uses that capability to show each page, record your black rectangles, and build a new PDF in memory. Your document data stays in the tab.</p>
+<p>The only fixed server route is for orders and license keys. There is no upload endpoint in the app, and the Content-Security-Policy restricts connections to the same origin.</p>
+<h2>Verify it yourself in 30 seconds</h2>
+<ol class="g-steps">
+<li>Open <a href="/app">RedactDock</a>, then open your browser’s developer tools and select the <strong>Network</strong> tab.</li>
+<li>Choose a PDF and draw a redaction box. You will see no request carrying the file.</li>
+<li>Click <strong>Export redacted PDF</strong>. The download appears without a matching upload request.</li>
+<li>If you want to be certain, turn off Wi-Fi after the page has loaded and repeat. Rendering and export keep working.</li>
+<li>The source code is public on <a href="https://github.com/OwenSutka/redactdock">GitHub</a> if you want to inspect what the page actually does.</li>
+</ol>
+<h2>What still leaves your browser</h2>
+<ul>
+<li>Standard request logs: IP address, browser user agent, requested path, time, and response status for any web page you visit.</li>
+<li>If you buy Pro: an order ID, payment amount, status, timestamps, your license key, and the payment provider’s transaction identifier. No email collection, no document data.</li>
+<li>Nothing else. No advertising pixels, no third-party analytics, no external fonts.</li>
+</ul>
+<h2>When uploading is unavoidable</h2>
+<p>Some tasks genuinely need a server, such as OCR on a poor scan, collaboration, or a legally mandated submission portal. In those cases, redact first when you can, upload only the copy that is needed, and check the recipient’s privacy terms. For a simple “black out a few values before I send this,” your browser is enough.</p>
+  </div>
+  <div class="g-cta-box">
+    <p class="g-kicker">TRY IT FREE</p>
+    <h2>Redact this PDF in your browser.</h2>
+    <p>Open a PDF, draw black boxes, and export a flattened copy. Files never leave your device. Free up to 2 pages; Pro is $19 once.</p>
+    <a class="g-btn" href="/app">Open the redactor →</a>
+    <p class="g-small">No upload · No account for free · No watermark</p>
+  </div>
+  <aside class="g-more"><h2>More guides</h2><div class="g-more-grid"><a class="g-more-card" href="/guides/how-to-redact-a-bank-statement.html"><strong>How to redact a bank statement without uploading it</strong><span>6 min read · Bank statements</span></a><a class="g-more-card" href="/guides/redact-bank-statement-for-rental-application.html"><strong>What to redact before sending a bank statement for a rental application</strong><span>5 min read · Rentals</span></a><a class="g-more-card" href="/guides/redact-pdf-without-adobe.html"><strong>How to redact a PDF without Adobe Acrobat</strong><span>5 min read · Free tools</span></a><a class="g-more-card" href="/guides/redact-chase-bank-statement.html"><strong>How to redact a Chase statement</strong><span>4 min read · Bank statements</span></a></div></aside>
+</main>
+<footer class="g-footer"><div class="g-footer-in">
+  <span>© 2026 RedactDock. No trackers. No document uploads.</span>
+  <span><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://listicle.fulinlabs.com/tools/redactdock">Listed on Listicle</a></span>
+</div></footer>
+</body>
+</html>

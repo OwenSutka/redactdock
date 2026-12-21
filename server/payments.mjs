@@ -229,6 +229,7 @@ export async function createStripeOrder({ store, config, fetchImpl = fetch, now 
     {
       mode: 'payment',
       ...lineItems,
+      'branding_settings[display_name]': 'RedactDock',
       success_url: `${config.publicUrl}/checkout?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${config.publicUrl}/pricing?checkout=cancelled`,
       'metadata[order_id]': orderId,

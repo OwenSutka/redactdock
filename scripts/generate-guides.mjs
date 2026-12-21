@@ -1,0 +1,617 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const BASE = 'https://redactdock.104-248-122-142.sslip.io';
+const UPDATED = 'December 21, 2026';
+
+const logo = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#10231d"/><path d="M9 7.5h10.2l4.3 4.4V24.5H9z" fill="#f5f0e5"/><path d="M19.2 7.5v4.4h4.3" fill="#d9e0d8"/><rect x="11.8" y="15" width="9.5" height="3.2" rx=".8" fill="#ff6b3d"/><rect x="11.8" y="20.2" width="6.4" height="1.6" rx=".8" fill="#10231d" opacity=".55"/></svg>`;
+
+const coreGuides = [
+  {
+    slug: 'how-to-redact-a-bank-statement',
+    category: 'Bank statements',
+    title: 'How to redact a bank statement without uploading it',
+    description:
+      'A practical checklist for hiding account numbers, card numbers, and personal details from a bank statement PDF, entirely in your browser.',
+    h1: 'How to redact a bank statement without uploading it',
+    lede:
+      'A bank statement can expose more than your balance. Before you send one to a landlord, lender, or accountant, here is how to remove what they do not need without handing the original file to an online converter.',
+    readTime: '6 min read',
+    sections: [
+      {
+        h2: 'What to redact on a bank statement',
+        paragraphs: ['Go through the statement before you draw a single box. The most common things people regret leaving visible are:'],
+        bullets: [
+          '**Account and routing numbers.** These are the first things to cover. They can be used to set up transfers or contact your bank.',
+          '**Debit and credit card numbers.** Even a masked card reveals the last four digits. If a full number, expiry date, or security code appears, black it out.',
+          '**Social Security number and date of birth.** They show up on some statements and identity-verification notices.',
+          '**Home address, phone number, and email.** Hide anything the recipient does not already need to verify you.',
+          '**Signatures, barcodes, and QR codes.** Codes can contain account data in a scannable format.',
+          '**Transactions you would rather not disclose.** Medical providers, legal payments, gifts, and transfers to other accounts are nobody else’s business.',
+        ],
+        callout:
+          '**Aim for “enough,” not “everything.”** A landlord or lender typically needs to see your name, the bank, the statement period, and the balances or deposits that prove what they asked for. Keep those visible.',
+      },
+      {
+        h2: 'Why a black rectangle is not always a redaction',
+        paragraphs: [
+          'Adding a black shape or using a highlighter in many PDF editors only places an annotation on top of the page. The original characters often remain underneath: select-all can copy them, search can find them, and deleting the shape brings them back. A screenshot pasted into a document avoids that, but it is easy to miss what is in the margins.',
+          'Real redaction removes the underlying information. When RedactDock exports a PDF, it re-renders every page as a new image, burns your black boxes into those pixels, and builds a fresh PDF from the images. The original text layer, comments, attachments, and metadata are not copied across.',
+        ],
+      },
+      {
+        h2: 'Redact a bank statement in your browser',
+        steps: [
+          '**Download the statement as a PDF** from your bank’s website or app. A PDF gives you a full page; a screenshot often cuts off context and is harder to review.',
+          '**Open [RedactDock](/app)** in a modern browser. The PDF is read inside the tab. There is no upload step and no account is needed for the free tier.',
+          '**Draw boxes over anything sensitive.** Drag across an account number, a transaction description, or a signature. You can zoom in for precision. Pro adds automatic detection for common identifiers and “Redact all” for any name, address, or term across every page.',
+          '**Review every page.** The page dots underneath the document show which pages have marks. Check the top and bottom of each page for name, address, and barcodes — not just the middle.',
+          '**Export the redacted PDF.** Free exports cover documents up to two pages. Pro exports every page. Open the downloaded file once before you send it and confirm the boxes are where you expect them.',
+        ],
+      },
+      {
+        h2: 'What about scanned or screenshot statements?',
+        paragraphs: [
+          'If a PDF is just an image of a page, manual boxes still work because RedactDock redacts what you see. Automatic detection and text search need a text layer, so they may find nothing on a scan. A scan can also be blurrier; zoom in and read the area around each box to make sure no digits peek out.',
+        ],
+      },
+      {
+        h2: 'Before you hit send',
+        bullets: [
+          'Ask whether the recipient will accept a redacted statement, a bank letter, or a verification portal instead of a full statement.',
+          'Do not edit any amounts or dates. Hide information; never change the numbers.',
+          'Keep the original PDF in a safe place. The exported copy is a flattened image and is no longer searchable.',
+          'If you are sharing a joint account, remember that transactions may reveal another person’s details too.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'redact-bank-statement-for-rental-application',
+    category: 'Rentals',
+    title: 'What to redact before sending a bank statement for a rental application',
+    description:
+      'Landlords want proof of funds, not your whole financial life. Here is what to show, what to hide, and how to send a safer PDF.',
+    h1: 'What to redact before sending a bank statement for a rental application',
+    lede:
+      'A rental application can ask for a lot: ID, pay stubs, and a recent bank statement. You can usually prove you have the funds without revealing every account number and transaction.',
+    readTime: '5 min read',
+    sections: [
+      {
+        h2: 'What a landlord is usually looking for',
+        paragraphs: ['Most landlords or property managers are checking a short list. Knowing it helps you decide what can stay visible.'],
+        bullets: [
+          '**That the statement is yours.** Your name and the bank’s name matter.',
+          '**That it is recent.** The statement period or closing date should be clear.',
+          '**That you have enough funds.** The ending balance and, sometimes, recurring payroll deposits do the work.',
+          '**That the document is authentic.** Consistent formatting and an unaltered total matter more than seeing your grocery receipts.',
+        ],
+      },
+      {
+        h2: 'What you can usually hide',
+        bullets: [
+          '**Account and routing numbers.** A landlord does not need these to verify a balance at a showing or lease signing.',
+          '**Full address, phone, and email** if those already appear on your application or ID.',
+          '**Card numbers and expiry dates** on credit-card statements.',
+          '**Individual purchases and transfers** that reveal unrelated medical, legal, or family matters.',
+          '**Signatures, barcodes, and QR codes** that could carry account details.',
+        ],
+      },
+      {
+        h2: 'What to keep visible',
+        bullets: [
+          'Your name and the bank name.',
+          'The statement period and closing date.',
+          'The ending balance and any recurring deposits you are relying on to show income.',
+          'The account type (checking or savings), if it is printed separately.',
+        ],
+      },
+      {
+        h2: 'Send a clean, verifiable copy',
+        steps: [
+          'Download the PDF statement from your bank, then open [RedactDock](/app) in your browser.',
+          'Black out the identifiers and transactions listed above. Leave the balances and dates untouched.',
+          'Review every page, including any joint-account or “important information” pages you might otherwise skip.',
+          'Export the flattened PDF, download it, and attach that copy to your application.',
+          'If the landlord needs stronger verification, ask whether your bank can provide a proof-of-funds letter or use a tenant-screening portal instead.',
+        ],
+        callout:
+          '**Never change the numbers.** Redact by covering information, not by editing balances or dates. If a landlord insists on seeing every transaction, ask why, and consider offering a bank verification letter instead.',
+      },
+    ],
+  },
+  {
+    slug: 'redact-pdf-without-adobe',
+    category: 'Free tools',
+    title: 'How to redact a PDF without Adobe Acrobat',
+    description:
+      'No Acrobat subscription? Compare the practical ways to make a permanent PDF redaction without uploading sensitive files.',
+    h1: 'How to redact a PDF without Adobe Acrobat',
+    lede:
+      'Acrobat is one way to redact a PDF, but it is not the only one. Here is what actually removes the information underneath, and how to do it for free without sending your file to a server.',
+    readTime: '5 min read',
+    sections: [
+      {
+        h2: 'Your practical options',
+        bullets: [
+          '**Preview on a Mac.** You can draw a black box as an annotation, but the text underneath usually stays selectable. Treat that as a visual cover-up, not a redaction.',
+          '**Most free online redactors.** They are convenient, but the file is uploaded to a server you do not control. Some add a watermark; many make the download fiddly to push you toward a plan.',
+          '**Adobe Acrobat.** Acrobat’s Redact tool is capable, especially for complex or scanned documents. It is also an installed app or subscription that costs far more than a single PDF usually justifies.',
+          '**A browser-local redactor.** RedactDock opens the PDF in your browser, lets you draw black boxes, and exports a new PDF with the pages flattened. You do not need to install anything, and the PDF never goes to us.',
+        ],
+      },
+      {
+        h2: 'The browser-only way',
+        steps: [
+          'Open [RedactDock](/app) and choose your PDF. Free covers documents up to two pages.',
+          'Drag over any name, account number, signature, or paragraph you want gone.',
+          'Run “Find sensitive data” if you have Pro, or type a name, address, or account number into the redact-all field to cover every exact match across all pages.',
+          'Review each page. The page dots show where marks are placed.',
+          'Click **Export redacted PDF**. The page is rendered again with your boxes burned in, and a fresh PDF downloads.',
+        ],
+      },
+      {
+        h2: 'Why the export is different from a black shape',
+        paragraphs: [
+          'An annotation is a layer of the PDF; the original words remain in the file. A flattened export throws away the original text objects and lays a fresh image of each page into a new document. Select-all in the exported file finds nothing, and metadata such as the original author or editing history is left behind.',
+        ],
+      },
+      {
+        h2: 'What this approach does not do',
+        bullets: [
+          'It does not run OCR on scanned pages. Manual boxes still work, but automatic detection and text search only see text that already exists in the PDF.',
+          'It does not keep the output searchable. That is the trade-off for dependable visual removal.',
+          'It does not decide what is legally required. You still need to review the exported pages and follow any rules that apply to your document.',
+          'It is not intended for oversized files over 150 MB, and password-protected PDFs must be unlocked first.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'redact-pdf-without-uploading',
+    category: 'Privacy',
+    title: 'How to redact a PDF without uploading it (and verify it stayed private)',
+    description:
+      'Why most online redaction tools see your files, how in-browser redaction avoids that, and a 30-second test you can run yourself.',
+    h1: 'How to redact a PDF without uploading it — and verify it stayed private',
+    lede:
+      'If a PDF contains a bank statement, an ID, or a client contract, the safest upload is the one that never happens. Modern browsers can do the whole job locally. Here is how to check that yours does.',
+    readTime: '7 min read',
+    sections: [
+      {
+        h2: 'What “upload” really means',
+        paragraphs: [
+          'When you pick a file in a typical online tool, the page sends it over HTTPS to a server, waits for that server to process it, then offers a download. The transfer is encrypted in transit, but the file still sits on someone else’s machine at the end of it. Retention policies vary, and so do the security practices of the people running the service.',
+          'For a public brochure that may be fine. For a document you would not email to a stranger, local processing removes that step entirely.',
+        ],
+      },
+      {
+        h2: 'How browser-local redaction works',
+        paragraphs: [
+          'A browser can render PDFs to a canvas and read their text layer without sending anything anywhere. RedactDock uses that capability to show each page, record your black rectangles, and build a new PDF in memory. Your document data stays in the tab.',
+          'The only fixed server route is for orders and license keys. There is no upload endpoint in the app, and the Content-Security-Policy restricts connections to the same origin.',
+        ],
+      },
+      {
+        h2: 'Verify it yourself in 30 seconds',
+        steps: [
+          'Open [RedactDock](/app), then open your browser’s developer tools and select the **Network** tab.',
+          'Choose a PDF and draw a redaction box. You will see no request carrying the file.',
+          'Click **Export redacted PDF**. The download appears without a matching upload request.',
+          'If you want to be certain, turn off Wi-Fi after the page has loaded and repeat. Rendering and export keep working.',
+          'The source code is public on [GitHub](https://github.com/OwenSutka/redactdock) if you want to inspect what the page actually does.',
+        ],
+      },
+      {
+        h2: 'What still leaves your browser',
+        bullets: [
+          'Standard request logs: IP address, browser user agent, requested path, time, and response status for any web page you visit.',
+          'If you buy Pro: an order ID, payment amount, status, timestamps, your license key, and the payment provider’s transaction identifier. No email collection, no document data.',
+          'Nothing else. No advertising pixels, no third-party analytics, no external fonts.',
+        ],
+      },
+      {
+        h2: 'When uploading is unavoidable',
+        paragraphs: [
+          'Some tasks genuinely need a server, such as OCR on a poor scan, collaboration, or a legally mandated submission portal. In those cases, redact first when you can, upload only the copy that is needed, and check the recipient’s privacy terms. For a simple “black out a few values before I send this,” your browser is enough.',
+        ],
+      },
+    ],
+  },
+];
+
+function bankGuide(config) {
+  const {
+    slug,
+    bank,
+    legalName,
+    kind,
+    lede,
+    intro,
+    hide,
+    keep,
+    stepOne,
+    note,
+  } = config;
+  return {
+    slug,
+    category: 'Bank statements',
+    title: `How to redact a ${bank} statement`,
+    description: `What to hide before sharing a ${bank} statement PDF, and how to redact it in your browser without uploading the document.`,
+    h1: `How to redact a ${bank} statement`,
+    lede,
+    readTime: '4 min read',
+    sections: [
+      {
+        h2: `What a ${bank} ${kind} can reveal`,
+        paragraphs: [intro],
+      },
+      {
+        h2: `What to redact on a ${bank} statement`,
+        bullets: hide,
+        callout: `**You usually do not need to hide everything.** A landlord, lender, or accountant generally wants to see the account holder name, bank name, statement period, and the balance or deposits that match what you told them.`,
+      },
+      {
+        h2: `Redact a ${bank} statement in your browser`,
+        steps: [
+          stepOne,
+          'Open [RedactDock](/app) and choose the PDF. Rendering and redaction happen inside the browser tab; the document is not uploaded.',
+          `Drag boxes over the account numbers, personal details, and transactions you want removed. With Pro, use “Find sensitive data” or type a name or term into the redact-all field to cover every match on every page.`,
+          'Check each page. Look at headers, footers, and any “important information” page as well as the transaction table.',
+          'Click **Export redacted PDF**. The output is flattened — each page becomes an image with your black boxes burned in — so the original text and metadata are not carried across.',
+        ],
+      },
+      {
+        h2: 'What to leave visible',
+        bullets: keep,
+        note,
+      },
+      {
+        h2: `A note on ${bank} statements and scanned copies`,
+        paragraphs: [
+          'A statement downloaded as a PDF from online banking usually has a text layer, which lets automatic detection and search work. A scan, printout, or screenshot is just an image: draw boxes by hand and zoom in to check the edges. In both cases, review the exported copy before you send it.',
+        ],
+      },
+      {
+        disclaimer: `RedactDock is an independent product and is not affiliated with or endorsed by ${legalName}. ${bank} is a trademark of its owner. The steps above are general guidance for any PDF statement and are not legal advice.`,
+      },
+    ],
+  };
+}
+
+const bankGuides = [
+  bankGuide({
+    slug: 'redact-chase-bank-statement',
+    bank: 'Chase',
+    legalName: 'JPMorgan Chase Bank, N.A.',
+    kind: 'checking or savings statement',
+    lede:
+      'A Chase statement PDF is easy to download and easy to over-share. Here is what to black out and how to create a flattened copy without uploading it to a converter.',
+    intro:
+      'A Chase checking or savings statement typically shows your name and address, the account and routing numbers, debit card digits, and a list of deposits, withdrawals, and transfers. Those details are useful to you and unnecessary for most people who ask for a statement.',
+    hide: [
+      '**Account and routing numbers**, including any repeated in the header or on later pages.',
+      '**Debit card numbers** and any masked digits you do not need to show.',
+      '**Home address, phone, and email** if they appear in the statement header.',
+      '**Transfers and purchases** that reveal medical, legal, or other private matters.',
+      '**Signatures, barcodes, and QR codes** if present on a notice page.',
+    ],
+    keep: [
+      'Your name and the Chase branding.',
+      'The statement period and closing date.',
+      'The ending balance and any recurring deposits you are using to show income.',
+      'The account type (checking or savings).',
+    ],
+    stepOne:
+      'Download your statement PDF from Chase online banking or the app. Save it locally rather than taking a screenshot.',
+    note:
+      'If a landlord or lender asks for a “full statement,” ask whether redacted copies are accepted. Never edit the balances or dates — cover information rather than changing it.',
+  }),
+  bankGuide({
+    slug: 'redact-bank-of-america-statement',
+    bank: 'Bank of America',
+    legalName: 'Bank of America, N.A.',
+    kind: 'checking or savings statement',
+    lede:
+      'Bank of America statements include enough identifying detail to open doors in the wrong hands. Use this checklist to keep the proof you need and hide the rest.',
+    intro:
+      'Your Bank of America statement PDF can contain the account number, routing number, your address, debit card details, and a detailed transaction history including Zelle and ACH transfers. Redacting those fields does not change the balance information a recipient actually needs.',
+    hide: [
+      '**The full account and routing numbers**, not just the last four digits.',
+      '**Debit card numbers and expiry details** if they are printed on the statement.',
+      '**Your street address and contact details** when the recipient already has them.',
+      '**Person-to-person transfers and merchant descriptions** that expose unrelated personal matters.',
+      '**Barcodes, QR codes, or signatures** on any accompanying notice.',
+    ],
+    keep: [
+      'Account holder name and the Bank of America name.',
+      'The statement period and closing date.',
+      'Ending balance and recurring deposits that show income.',
+      'Account type, if shown separately.',
+    ],
+    stepOne:
+      'Download the PDF statement from Bank of America online banking. Keep the original in a safe place and work on a copy in RedactDock.',
+    note:
+      'Joint accounts can include another person’s transactions. Make sure both account holders are comfortable with what remains visible before sending.',
+  }),
+  bankGuide({
+    slug: 'redact-wells-fargo-statement',
+    bank: 'Wells Fargo',
+    legalName: 'Wells Fargo Bank, N.A.',
+    kind: 'checking or savings statement',
+    lede:
+      'Sharing a Wells Fargo statement does not have to mean sharing your account number. Here is how to redact it locally and check the result before it leaves your hands.',
+    intro:
+      'A Wells Fargo checking or savings statement PDF lists your account and routing numbers, contact details, and transactions such as direct deposits, debit-card purchases, and transfers. The statement period and ending balance usually carry the proof a landlord or lender wants; the rest can often be covered.',
+    hide: [
+      '**Account and routing numbers**, including the small print on continuation pages.',
+      '**Debit card numbers** and any printed expiration or security details.',
+      '**Your full address and phone number** if the recipient does not need them.',
+      '**Sensitive transactions** such as medical bills, legal payments, or transfers to other accounts.',
+      '**Signatures, barcodes, and QR codes** if shown.',
+    ],
+    keep: [
+      'Your name and Wells Fargo branding.',
+      'Statement dates and the closing balance.',
+      'Recurring payroll or other deposits you are relying on.',
+      'Account type and last four digits if the recipient uses them to match the document to you.',
+    ],
+    stepOne:
+      'Sign in to Wells Fargo online banking and download the statement as a PDF, not as a screenshot or a CSV.',
+    note:
+      'Some statements include a supplemental page with account disclosures. Redact those pages too if you share the full document.',
+  }),
+  bankGuide({
+    slug: 'redact-capital-one-statement',
+    bank: 'Capital One',
+    legalName: 'Capital One Financial Corporation',
+    kind: 'credit card statement',
+    lede:
+      'A Capital One card statement can show your full card number, credit limit, spending habits, and rewards balance. Here is what to cover before using it as proof of address or identity.',
+    intro:
+      'Capital One credit card statements often contain the full account number, credit limit and available credit, purchase descriptions, payment history, and rewards information. A landlord or lender who accepts a credit-card statement usually only needs your name, the statement dates, and the current balance or payment history.',
+    hide: [
+      '**The full card or account number.** If the recipient needs the last four digits to match the document, leave only those visible.',
+      '**Credit limit and available credit** if you do not want to disclose them.',
+      '**Individual purchases** that reveal where you shop, travel, or receive care.',
+      '**Rewards balance, offers, and promotional codes.**',
+      '**Home address, email, and phone number** unless needed for identity matching.',
+    ],
+    keep: [
+      'Cardholder name and the Capital One name.',
+      'Statement period and statement closing date.',
+      'Current balance and minimum payment due.',
+      'On-time payment history if the recipient is checking that.',
+    ],
+    stepOne:
+      'Download the PDF from Capital One online banking or the mobile app. Choose the statement period you need, not the full document archive.',
+    note:
+      'If you are using a card statement to prove your address, leave your name and address visible and black out the account and card numbers, purchase details, and credit limit instead.',
+  }),
+  bankGuide({
+    slug: 'redact-american-express-statement',
+    bank: 'American Express',
+    legalName: 'American Express Company',
+    kind: 'credit card statement',
+    lede:
+      'American Express statements bundle your card number, spending detail, and rewards in one place. Here is a quick way to strip out what a recipient does not need before sharing.',
+    intro:
+      'An American Express statement PDF commonly shows your name and address, the account or card number, purchases, payments, fees, and Membership Rewards information. Most verification requests need far less than that full picture.',
+    hide: [
+      '**Your full card or account number**, including any supplementary-card numbers.',
+      '**Purchase descriptions, travel dates, and merchant details.**',
+      '**Membership Rewards balance, point activity, and offers.**',
+      '**Credit limit, available credit, and cash-advance details** if not needed.',
+      '**Your home address, email, and telephone number** if the recipient already has them.',
+    ],
+    keep: [
+      'Your name and the American Express name.',
+      'Statement period and closing date.',
+      'Account balance and minimum payment due.',
+      'Payment history if you are using the statement to show on-time payments.',
+    ],
+    stepOne:
+      'Download the statement PDF from the American Express website or app. Keep the original and redact a copy.',
+    note:
+      'Supplementary cardholders’ names and purchases may appear on the same statement. Cover their details too unless they have agreed to share them.',
+  }),
+  bankGuide({
+    slug: 'redact-citi-statement',
+    bank: 'Citi',
+    legalName: 'Citibank, N.A.',
+    kind: 'checking, savings, or card statement',
+    lede:
+      'Whether your Citi statement is for a bank account or a credit card, the same rule applies: show the proof, hide the account. Here is how to do that in your browser.',
+    intro:
+      'Citi statements for checking, savings, and credit-card accounts can contain your account number, routing number, card details, transaction history, and contact information. The exact mix depends on the account; scan every page rather than assuming the first page has everything.',
+    hide: [
+      '**Account and routing numbers**, including those repeated in page headers.',
+      '**Full card number, expiry date, and security details.**',
+      '**Home address, phone, and email** if the recipient does not need them for matching.',
+      '**Purchases or transfers** that reveal unrelated private information.',
+      '**Barcodes, QR codes, or signatures** on the statement or inserts.',
+    ],
+    keep: [
+      'Your name and the Citi branding.',
+      'Statement period and closing date.',
+      'Ending balance and any qualifying deposits or payments.',
+      'Account type (checking, savings, or card).',
+    ],
+    stepOne:
+      'Download the statement PDF from Citi online banking. Check that you are using the right account and statement period.',
+    note:
+      'If the statement includes a promotional or disclosure page, decide whether you need to send that page at all. Sending fewer unnecessary pages is usually safer.',
+  }),
+];
+
+const allGuides = [...coreGuides, ...bankGuides];
+
+function inline(text) {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+}
+
+function sectionHtml(section) {
+  const parts = [];
+  if (section.h2) parts.push(`<h2>${section.h2}</h2>`);
+  if (section.paragraphs) for (const paragraph of section.paragraphs) parts.push(`<p>${inline(paragraph)}</p>`);
+  if (section.steps) {
+    parts.push('<ol class="g-steps">');
+    for (const step of section.steps) parts.push(`<li>${inline(step)}</li>`);
+    parts.push('</ol>');
+  }
+  if (section.bullets) {
+    parts.push('<ul>');
+    for (const bullet of section.bullets) parts.push(`<li>${inline(bullet)}</li>`);
+    parts.push('</ul>');
+  }
+  if (section.callout) parts.push(`<div class="g-callout">${inline(section.callout)}</div>`);
+  if (section.note) parts.push(`<div class="g-note">${inline(section.note)}</div>`);
+  if (section.disclaimer) parts.push(`<p class="g-disclaimer">${section.disclaimer}</p>`);
+  return parts.join('\n');
+}
+
+function header(active = '') {
+  return `<header class="g-header"><div class="g-header-in">
+  <a class="g-logo" href="/">${logo}<span>RedactDock</span></a>
+  <nav class="g-nav" aria-label="Primary">
+    <a href="/">Home</a><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/"${active === 'guides' ? ' aria-current="page"' : ''}>Guides</a>
+  </nav>
+  <a class="g-cta" href="/app">Redact a PDF — free</a>
+</div></header>`;
+}
+
+function footer() {
+  return `<footer class="g-footer"><div class="g-footer-in">
+  <span>© ${new Date().getFullYear()} RedactDock. No trackers. No document uploads.</span>
+  <span><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://listicle.fulinlabs.com/tools/redactdock">Listed on Listicle</a></span>
+</div></footer>`;
+}
+
+function moreGuidesHtml(currentSlug) {
+  const related = allGuides.filter((guide) => guide.slug !== currentSlug).slice(0, 4);
+  return `<aside class="g-more"><h2>More guides</h2><div class="g-more-grid">${related
+    .map(
+      (guide) =>
+        `<a class="g-more-card" href="/guides/${guide.slug}.html"><strong>${guide.title}</strong><span>${guide.readTime} · ${guide.category}</span></a>`,
+    )
+    .join('')}</div></aside>`;
+}
+
+function guidePage(guide) {
+  const canonical = `${BASE}/guides/${guide.slug}.html`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${guide.title} — RedactDock</title>
+<meta name="description" content="${guide.description}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="${canonical}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/guides/guide.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${guide.title} — RedactDock">
+<meta property="og:description" content="${guide.description}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${BASE}/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+${header('guides')}
+<main class="g-main">
+  <a class="g-breadcrumb" href="/guides/">← All guides</a>
+  <header class="g-hero">
+    <p class="g-kicker">${guide.category} · ${guide.readTime}</p>
+    <h1>${guide.h1}</h1>
+    <p class="g-lede">${guide.lede}</p>
+    <p class="g-meta">Updated ${UPDATED} · RedactDock</p>
+  </header>
+  <div class="g-body">
+${guide.sections.map(sectionHtml).join('\n')}
+  </div>
+  <div class="g-cta-box">
+    <p class="g-kicker">TRY IT FREE</p>
+    <h2>Redact this PDF in your browser.</h2>
+    <p>Open a PDF, draw black boxes, and export a flattened copy. Files never leave your device. Free up to 2 pages; Pro is $19 once.</p>
+    <a class="g-btn" href="/app">Open the redactor →</a>
+    <p class="g-small">No upload · No account for free · No watermark</p>
+  </div>
+  ${moreGuidesHtml(guide.slug)}
+</main>
+${footer()}
+</body>
+</html>`;
+}
+
+function guideIndex() {
+  const card = (guide) =>
+    `<a class="g-index-card" href="/guides/${guide.slug}.html"><p class="g-kicker">${guide.category} · ${guide.readTime}</p><h3>${guide.title}</h3><p>${guide.description}</p></a>`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Redaction Guides — RedactDock</title>
+<meta name="description" content="Practical guides to redacting bank statements, applications, and other sensitive PDFs privately in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="${BASE}/guides/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/guides/guide.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF Redaction Guides — RedactDock">
+<meta property="og:description" content="Practical guides to redacting bank statements, applications, and other sensitive PDFs privately in your browser.">
+<meta property="og:image" content="${BASE}/og-image.png">
+</head>
+<body>
+${header('guides')}
+<main class="g-index-main">
+  <header class="g-index-hero">
+    <p class="g-kicker">REDACTDOCK GUIDES</p>
+    <h1>Share the proof.<br><em>Not your private data.</em></h1>
+    <p>Straightforward guides for redacting bank statements, applications, and other sensitive PDFs — without uploading them to a converter.</p>
+  </header>
+  <section class="g-index-section"><h2>Start here</h2><div class="g-index-grid">${coreGuides.map(card).join('')}</div></section>
+  <section class="g-index-section"><h2>Bank statement guides</h2><div class="g-index-grid">${bankGuides.map(card).join('')}</div></section>
+</main>
+${footer()}
+</body>
+</html>`;
+}
+
+function sitemap() {
+  const staticPaths = [
+    '/',
+    '/app',
+    '/pricing',
+    '/privacy',
+    '/terms',
+    '/refunds',
+    '/guides/',
+    '/redact-bank-statement.html',
+    '/redact-pdf-without-uploading.html',
+    '/free-pdf-redactor.html',
+  ];
+  const urls = [
+    ...staticPaths.map((path) => `${BASE}${path}`),
+    ...allGuides.map((guide) => `${BASE}/guides/${guide.slug}.html`),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => `  <url><loc>${url}</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>${url === `${BASE}/` ? '1.0' : url.startsWith(`${BASE}/guides`) ? '0.7' : '0.6'}</priority></url>`).join('\n')}
+</urlset>
+`;
+}
+
+const outDir = join(root, 'public', 'guides');
+await mkdir(outDir, { recursive: true });
+for (const guide of allGuides) {
+  await writeFile(join(outDir, `${guide.slug}.html`), guidePage(guide));
+}
+await writeFile(join(outDir, 'index.html'), guideIndex());
+await writeFile(join(root, 'public', 'sitemap.xml'), sitemap());
+console.log(`Generated ${allGuides.length} guides, the guide index, and sitemap.xml.`);

@@ -210,6 +210,7 @@ describe('Stripe card checkout', () => {
     expect(form?.get('line_items[0][price]')).toBe('price_existing_123');
     expect(form?.get('line_items[0][quantity]')).toBe('1');
     expect(form?.get('line_items[0][price_data][unit_amount]')).toBeNull();
+    expect(form?.get('branding_settings[display_name]')).toBe('RedactDock');
   });
 
   it('creates a dynamic Checkout Session and issues Pro only after a verified payment', async () => {

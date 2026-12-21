@@ -1,9 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://redactdock.104-248-122-142.sslip.io/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://redactdock.104-248-122-142.sslip.io/app</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://redactdock.104-248-122-142.sslip.io/pricing</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://redactdock.104-248-122-142.sslip.io/privacy</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://redactdock.104-248-122-142.sslip.io/terms</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://redactdock.104-248-122-142.sslip.io/refunds</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/app</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/pricing</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/privacy</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/terms</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/refunds</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/redact-bank-statement.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/redact-pdf-without-uploading.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/free-pdf-redactor.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/how-to-redact-a-bank-statement.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/redact-bank-statement-for-rental-application.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/redact-pdf-without-adobe.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/redact-pdf-without-uploading.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/redact-chase-bank-statement.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/redact-bank-of-america-statement.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/redact-wells-fargo-statement.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/redact-capital-one-statement.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/redact-american-express-statement.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://redactdock.104-248-122-142.sslip.io/guides/redact-citi-statement.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

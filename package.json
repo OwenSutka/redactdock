@@ -13,6 +13,8 @@
     "start": "node server/index.mjs",
     "samples": "node scripts/generate-sample-pdf.mjs",
     "og": "node scripts/generate-og.mjs",
+    "guides": "node scripts/generate-guides.mjs",
+    "landings": "node scripts/generate-landings.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

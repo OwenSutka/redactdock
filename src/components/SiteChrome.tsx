@@ -12,6 +12,7 @@ export function SiteHeader() {
           <a href="/#how">How it works</a>
           <a href="/#privacy">Privacy</a>
           <Link to="/pricing">Pricing</Link>
+          <a href="/guides/">Guides</a>
           <a href="/#faq">FAQ</a>
         </nav>
         <div className="site-header-actions">
@@ -43,6 +44,7 @@ export function SiteFooter() {
           <Link to="/app">Redact a PDF</Link>
           <Link to="/pricing">Pricing</Link>
           <Link to="/#how">How it works</Link>
+          <a href="/guides/">Redaction guides</a>
           <a href="/sample-bank-statement.pdf" download>
             Sample bank statement
           </a>

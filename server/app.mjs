@@ -190,7 +190,16 @@ function serveStatic(req, res, config, pathname) {
   if (candidate !== root && !candidate.startsWith(root + sep)) {
     throw new HttpError(403, 'Forbidden.', 'forbidden');
   }
-  if (!existsSync(candidate) || statSync(candidate).isDirectory()) {
+  if (existsSync(candidate) && statSync(candidate).isDirectory()) {
+    const directoryIndex = join(candidate, 'index.html');
+    if (existsSync(directoryIndex)) {
+      candidate = directoryIndex;
+    } else if (extname(decoded)) {
+      throw new HttpError(404, 'Not found.', 'not_found');
+    } else {
+      candidate = join(root, 'index.html');
+    }
+  } else if (!existsSync(candidate)) {
     if (extname(decoded)) throw new HttpError(404, 'Not found.', 'not_found');
     candidate = join(root, 'index.html');
   }

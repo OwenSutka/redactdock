@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redact a PDF Without Uploading It — Private & Free | RedactDock</title>
+<meta name="description" content="Redact PDFs locally in your browser without uploading them to a converter. Verify it in DevTools. Free up to 2 pages; Pro is $19 once.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://redactdock.104-248-122-142.sslip.io/redact-pdf-without-uploading.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/guides/guide.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redact a PDF Without Uploading It — Private & Free | RedactDock">
+<meta property="og:description" content="Redact PDFs locally in your browser without uploading them to a converter. Verify it in DevTools. Free up to 2 pages; Pro is $19 once.">
+<meta property="og:url" content="https://redactdock.104-248-122-142.sslip.io/redact-pdf-without-uploading.html">
+<meta property="og:image" content="https://redactdock.104-248-122-142.sslip.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="g-header"><div class="g-header-in">
+  <a class="g-logo" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#10231d"/><path d="M9 7.5h10.2l4.3 4.4V24.5H9z" fill="#f5f0e5"/><path d="M19.2 7.5v4.4h4.3" fill="#d9e0d8"/><rect x="11.8" y="15" width="9.5" height="3.2" rx=".8" fill="#ff6b3d"/><rect x="11.8" y="20.2" width="6.4" height="1.6" rx=".8" fill="#10231d" opacity=".55"/></svg><span>RedactDock</span></a>
+  <nav class="g-nav" aria-label="Primary"><a href="/">Home</a><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a></nav>
+  <a class="g-cta" href="/app">Redact a PDF — free</a>
+</div></header>
+<main class="g-landing-main">
+
+<section class="g-landing-hero">
+  <div>
+    <p class="g-kicker">BROWSER-LOCAL PDF REDACTION</p>
+    <h1>Redact a PDF without uploading it. <em>Then verify it.</em></h1>
+    <p class="g-landing-lede">Most free PDF tools send your document to a server. RedactDock opens, redacts, and exports it entirely inside your browser. Watch the Network tab — your PDF never appears in a request.</p>
+    <div class="g-landing-actions"><a class="g-btn" href="/app">Redact a PDF — free →</a><a class="g-landing-link" href="/guides/redact-pdf-without-uploading.html">How to verify privacy</a></div>
+    <ul class="g-pill-row"><li>0 bytes uploaded</li><li>No account for free</li><li>No third-party trackers</li><li>Open-source code</li></ul>
+  </div>
+  <figure class="g-landing-shot"><img src="/redactor-screenshot.png" width="1440" height="1000" alt="The RedactDock editor showing a sample bank statement with a black redaction box over the account number."></figure>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">WHY IT MATTERS</p>
+  <h2>The safest upload is the one that never happens.</h2>
+  <p>When an online redactor asks you to upload a PDF, the file is transmitted to a server and processed there. That may be fine for a public brochure. It is a needless risk for a bank statement, a contract, a tax form, or an ID. RedactDock is built so there is no document to store, leak, or retain on our side.</p>
+  <div class="g-landing-cols">
+    <div class="g-landing-card"><p class="g-kicker">NO UPLOAD ROUTE</p><h3>No document endpoint</h3><p>Our server handles orders and license keys only. There is no API route that accepts a PDF, page image, or extracted text.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">LOCKED DOWN</p><h3>Strict browser policy</h3><p>A Content-Security-Policy limits network connections to this site, so the page cannot quietly send document data elsewhere.</p></div>
+    <div class="g-landing-card"><p class="g-kicker">REAL REMOVAL</p><h3>Flattened export</h3><p>Pages are rebuilt from images with the boxes burned in. The original PDF objects, text layer, and metadata are not copied into the export.</p></div>
+  </div>
+</section>
+<section class="g-landing-section">
+  <p class="g-kicker">CHECK IT YOURSELF</p>
+  <h2>Verify in 30 seconds</h2>
+  <ol class="g-steps">
+    <li>Open <a href="/app">RedactDock</a>, then open DevTools and select the <strong>Network</strong> tab.</li>
+    <li>Choose a PDF and draw a redaction box. No request carries the file.</li>
+    <li>Click <strong>Export redacted PDF</strong>. The download completes without a matching upload request.</li>
+    <li>Want to be certain? Disconnect from the internet after the page loads and repeat — local processing keeps working.</li>
+  </ol>
+  <p>What still reaches our server? Standard request logs (IP, user agent, path, time) and, if you buy Pro, order and license metadata. No PDFs, extracted text, or tracking profiles. Read the <a href="/privacy">privacy policy</a> or inspect the <a href="https://github.com/OwenSutka/redactdock">source code</a>.</p>
+</section>
+<section class="g-landing-section g-landing-faq" id="faq"><p class="g-kicker">COMMON QUESTIONS</p><h2>Quick answers</h2><details><summary>Is browser-based redaction really private?</summary><p>With RedactDock, the PDF is processed in your tab and no upload request is made. You do not have to take our word for it: open DevTools, watch the Network tab, read the source, or disconnect the internet after the page loads.</p></details><details><summary>Do I need to create an account?</summary><p>No account is needed for the free tier. If you buy Pro, your license key is stored in this browser and can be copied to another browser. We do not collect your email.</p></details><details><summary>Can I use it offline?</summary><p>Once the page and its PDF engine assets are loaded, opening, redacting, and exporting do not need network access. If you load a new PDF after going offline without having opened one before, refresh while online once.</p></details><details><summary>What files are supported?</summary><p>Standard PDFs up to 150 MB. Password-protected PDFs must be unlocked first. Scanned pages can be redacted with manual boxes; automatic detection needs the PDF text layer.</p></details></section>
+<div class="g-landing-cta"><div><h2>Redact without uploading.</h2><p>Free up to 2 pages. No account, no watermark. Pro is $19 once for unlimited pages and automatic detection.</p></div><a class="g-btn" href="/app">Redact a PDF — free →</a></div>
+<section class="g-more"><h2>Related guides</h2><div class="g-more-grid">
+<a class="g-more-card" href="/guides/redact-pdf-without-uploading.html"><strong>How to redact a PDF without uploading it</strong><span>The full privacy verification guide</span></a>
+<a class="g-more-card" href="/guides/how-to-redact-a-bank-statement.html"><strong>How to redact a bank statement</strong><span>What to hide and what to show</span></a>
+<a class="g-more-card" href="/guides/redact-pdf-without-adobe.html"><strong>Redact a PDF without Adobe Acrobat</strong><span>Practical alternatives that actually remove text</span></a>
+<a class="g-more-card" href="/guides/"><strong>All redaction guides</strong><span>Privacy, bank statements, and free tools</span></a>
+</div></section>
+</main>
+<footer class="g-footer"><div class="g-footer-in">
+  <span>© 2026 RedactDock. No trackers. No document uploads.</span>
+  <span><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://listicle.fulinlabs.com/tools/redactdock">Listed on Listicle</a></span>
+</div></footer>
+</body>
+</html>
