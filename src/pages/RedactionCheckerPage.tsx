@@ -19,6 +19,7 @@ function formatBytes(bytes: number): string {
 export function RedactionCheckerPage() {
   const [state, setState] = useState<CheckState>({ status: 'idle' });
   const [isOver, setIsOver] = useState(false);
+  const [sampleLoading, setSampleLoading] = useState(false);
   const runId = useRef(0);
 
   useEffect(() => {
@@ -73,6 +74,25 @@ export function RedactionCheckerPage() {
     void checkFile(event.dataTransfer.files[0]);
   }
 
+  async function checkSample() {
+    setSampleLoading(true);
+    try {
+      const response = await fetch('/sample-fake-redaction.pdf');
+      if (!response.ok) throw new Error('Sample unavailable');
+      const file = new File([await response.blob()], 'sample-fake-redaction.pdf', {
+        type: 'application/pdf',
+      });
+      await checkFile(file);
+    } catch {
+      setState({
+        status: 'error',
+        message: 'The sample file could not be loaded. Check your connection and try again.',
+      });
+    } finally {
+      setSampleLoading(false);
+    }
+  }
+
   const result = state.status === 'done' ? state.summary : null;
   const hasText = Boolean(result && result.textChars > 0);
 
@@ -123,6 +143,18 @@ export function RedactionCheckerPage() {
           <strong>Choose a PDF to check</strong>
           <span>or drag and drop it here — free, no account</span>
         </label>
+
+        <div className="checker-sample">
+          <span>No PDF handy?</span>
+          <button
+            type="button"
+            className="btn btn-small btn-outline"
+            onClick={() => void checkSample()}
+            disabled={state.status === 'checking' || sampleLoading}
+          >
+            {sampleLoading ? 'Loading sample…' : 'Try the fake-redaction sample'}
+          </button>
+        </div>
 
         {state.status === 'checking' ? (
           <div className="checker-result" role="status">

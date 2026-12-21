@@ -17,6 +17,7 @@ keys.
 - [About](https://redactdock.104-248-122-142.sslip.io/about): who builds RedactDock and how it is funded.
 - [Privacy Policy](https://redactdock.104-248-122-142.sslip.io/privacy)
 - [Sample bank statement](https://redactdock.104-248-122-142.sslip.io/sample-bank-statement.pdf): synthetic 4-page PDF for testing the tool.
+- [Fake-redaction sample](https://redactdock.104-248-122-142.sslip.io/sample-fake-redaction.pdf): a synthetic PDF that looks redacted but still has selectable text; use it to try the checker.
 
 ## Use-case pages
 - [Redact a bank statement online](https://redactdock.104-248-122-142.sslip.io/redact-bank-statement.html)

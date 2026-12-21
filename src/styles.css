@@ -3739,6 +3739,17 @@ details[open] .faq-plus::after {
   background: var(--white);
 }
 
+.checker-sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .checker-result--text {
   border-left-color: var(--accent);
 }

@@ -171,6 +171,13 @@ test('redaction checker detects a text layer in a raw PDF and a clean result in 
     'This PDF still contains selectable text.',
   );
   await expect(page.getByTestId('checker-result')).toContainText('2 of 2 pages');
+  await page.getByRole('button', { name: 'Try the fake-redaction sample' }).click();
+  await expect(page.getByTestId('checker-result')).toContainText(
+    'sample-fake-redaction.pdf',
+  );
+  await expect(page.getByTestId('checker-result')).toContainText(
+    'This PDF still contains selectable text.',
+  );
 
   await page.goto('/app');
   await page.getByTestId('pdf-input').setInputFiles(join(FIXTURES, 'two-page-statement.pdf'));
