@@ -50,7 +50,8 @@ export function SiteFooter() {
           </a>
         </div>
         <div className="footer-col">
-          <h3>Legal</h3>
+          <h3>Company</h3>
+          <Link to="/about">About</Link>
           <Link to="/privacy">Privacy policy</Link>
           <Link to="/terms">Terms of use</Link>
           <Link to="/refunds">Refund policy</Link>

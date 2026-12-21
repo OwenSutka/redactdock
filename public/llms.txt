@@ -13,6 +13,7 @@ keys.
 - [Redactor](https://redactdock.104-248-122-142.sslip.io/app): the browser-local PDF redaction tool.
 - [Pricing](https://redactdock.104-248-122-142.sslip.io/pricing): Free (manual redaction, PDFs up to 2 pages) and Pro ($19 one-time: unlimited pages, automatic detection, redact-all-matches).
 - [Guides](https://redactdock.104-248-122-142.sslip.io/guides/): practical how-tos for redacting bank statements and other sensitive PDFs.
+- [About](https://redactdock.104-248-122-142.sslip.io/about): who builds RedactDock and how it is funded.
 - [Privacy Policy](https://redactdock.104-248-122-142.sslip.io/privacy)
 - [Sample bank statement](https://redactdock.104-248-122-142.sslip.io/sample-bank-statement.pdf): synthetic 4-page PDF for testing the tool.
 

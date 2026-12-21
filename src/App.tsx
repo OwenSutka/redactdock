@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { AppProvider } from './context/AppProvider';
 import { usePathname } from './lib/router';
+import { AboutPage } from './pages/AboutPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { LandingPage } from './pages/LandingPage';
 import { LegalPage } from './pages/LegalPage';
@@ -21,6 +22,9 @@ function RouteView() {
       break;
     case '/pricing':
       page = <PricingPage />;
+      break;
+    case '/about':
+      page = <AboutPage />;
       break;
     case '/checkout':
       page = <CheckoutPage />;

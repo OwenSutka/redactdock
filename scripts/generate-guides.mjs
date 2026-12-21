@@ -446,7 +446,214 @@ const bankGuides = [
   }),
 ];
 
-const allGuides = [...coreGuides, ...bankGuides];
+const documentGuides = [
+  {
+    slug: 'how-to-redact-a-pay-stub',
+    category: 'Pay stubs',
+    title: 'How to redact a pay stub without hiding your income',
+    description:
+      'What to black out on a pay stub before sending it for a rental application or loan, and how to do it in your browser.',
+    h1: 'How to redact a pay stub without hiding your income',
+    lede:
+      'A pay stub proves your income, but it also carries your Social Security number, bank details, and other identifiers. Here is how to cover the sensitive parts while keeping the numbers a landlord or lender actually needs.',
+    readTime: '5 min read',
+    sections: [
+      {
+        h2: 'What to hide on a pay stub',
+        paragraphs: ['Read the whole page, including footers and any continuation page. Common items to cover include:'],
+        bullets: [
+          '**Social Security number and employee ID.** These are prime identity-theft targets and are rarely needed to verify income.',
+          '**Bank account and routing numbers.** Direct-deposit details may appear in a payment section. Hide the full account and routing numbers.',
+          '**Home address.** A landlord may already have it, but it does not need to appear again on every stub.',
+          '**Benefit and deduction details.** Health plan names, garnishments, or retirement loan payments can reveal private circumstances.',
+          '**Barcodes and QR codes.** They can encode names, account identifiers, or other data that is not obvious from looking at the page.',
+          '**Your signature and the payroll preparer’s contact details** if they are not needed to verify the document.',
+        ],
+        callout:
+          '**Do not hide the number the recipient is checking.** Gross pay, net pay, pay period, and year-to-date totals are the proof. Cover them and the stub no longer does its job.',
+      },
+      {
+        h2: 'What a landlord or lender usually needs',
+        paragraphs: ['For income verification, the useful parts of a pay stub are typically:'],
+        bullets: [
+          'Your name and the employer’s name',
+          'The pay period and pay date',
+          'Gross pay, net pay, and year-to-date totals',
+          'Hours or pay rate if the recipient asked for them',
+          'The last four digits of the SSN only when the recipient explicitly requires that matching detail',
+        ],
+      },
+      {
+        h2: 'Redact a pay stub step by step',
+        steps: [
+          '**Download the original PDF** from your payroll portal. If you only have a paper stub, scan it at a straight angle rather than taking a blurry photo.',
+          '**Open it in [RedactDock](/app).** Rendering happens in your browser. No account is needed for manual redaction, and files up to two pages can be exported for free.',
+          '**Draw black boxes over each sensitive item.** Zoom in on small account numbers and check the page edges. A scanned stub needs manual boxes; automatic detection requires a text layer.',
+          '**Review every page.** Make sure amounts, dates, and your name are still readable. Check for a second page or a stub attachment.',
+          '**Export the flattened PDF.** Open the downloaded copy once, select all the text to confirm it is no longer machine-readable, and send only that copy.',
+        ],
+      },
+      {
+        h2: 'Mistakes that leak the information anyway',
+        bullets: [
+          '**Using a black rectangle in a print-only editor.** If the original characters remain under the shape, they can still be copied or searched. Flattening is what removes them.',
+          '**Hiding your income.** A fully blacked-out stub will be rejected. Keep the pay figures the recipient asked for and hide identifiers instead.',
+          '**Attaching the wrong file.** Do not send the original along with the redacted copy, and rename the export so you do not mix them up.',
+          '**Cropping off context.** A tight crop that hides dates or employer details may look edited. Redact in place and keep the page layout.',
+          '**Skipping the back page.** Payroll systems sometimes add a second page with deposit advice or deduction details.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'how-to-redact-a-tax-return',
+    category: 'Tax documents',
+    title: 'How to redact a tax return before sending it',
+    description:
+      'A checklist for sharing a tax return PDF safely: hide SSNs, dependents, and bank details while keeping the figures your recipient needs.',
+    h1: 'How to redact a tax return before sending it',
+    lede:
+      'Tax returns are among the most sensitive PDFs people share: they contain Social Security numbers, dependents’ details, income, and banking information. Here is what to hide and how to produce a clean copy.',
+    readTime: '5 min read',
+    sections: [
+      {
+        h2: 'What to hide on a tax return',
+        bullets: [
+          '**Social Security numbers and ITINs.** Cover every occurrence — taxpayer, spouse, and dependents — on each page.',
+          '**Dependents’ names and birth dates.** Their information is not usually needed to verify your income.',
+          '**Bank account and routing numbers.** Direct-deposit fields and refund or balance-due payment details should be covered.',
+          '**Your signature, date of birth, phone number, and email address** if the recipient does not need them.',
+          '**Preparer or payroll identifiers** you do not need to prove income.',
+          '**Pages you do not need to share.** Schedules, worksheets, or statements about unrelated income can sometimes be left out entirely.',
+        ],
+        callout:
+          '**Keep the numbers that establish your income.** Filing status, tax year, adjusted gross income, wages, and total tax are usually what a lender or landlord needs. Ask the recipient which line items they require before redacting.',
+      },
+      {
+        h2: 'Ask before you send',
+        paragraphs: [
+          'Organizations often accept a smaller alternative to a full return, such as a tax transcript from the IRS. Ask whether a transcript, a specific form, or just the first two pages will do. Send the minimum the recipient requires, and never change any amounts or filing details.',
+        ],
+      },
+      {
+        h2: 'Redact a tax return step by step',
+        steps: [
+          '**Save the return as a PDF** from your tax software. If you only have a printed copy, scan each page rather than photographing it at an angle.',
+          '**Open the PDF in [RedactDock](/app).** The file stays in your browser; nothing is uploaded. Free manual redaction and export works for documents up to two pages.',
+          '**Cover identifiers, not the numbers being verified.** Use boxes on every SSN, bank number, and dependent detail. Zoom in and check for digits that peek out at the edge.',
+          '**Check all pages and the back of each page.** Spillover tables, preparer notes, and signature pages are easy to forget.',
+          '**Export a flattened copy and inspect it.** Select all the text or search for a hidden digit to confirm it cannot be extracted. Keep the original in a secure place.',
+        ],
+      },
+      {
+        h2: 'Scanned returns and other gotchas',
+        paragraphs: [
+          'Automatic detection and search need a text layer. A scanned return is an image, so use manual boxes and zoom in for accuracy. If the recipient explicitly requires unobscured SSNs for identity matching, do not redact those fields; ask about a secure portal instead of email.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'how-to-redact-an-id-document',
+    category: 'IDs',
+    title: 'How to redact a driver’s license or ID before sending a copy',
+    description:
+      'What to cover on a driver’s license, passport, or state ID copy, including the barcode that many people miss.',
+    h1: 'How to redact a driver’s license or ID before sending a copy',
+    lede:
+      'A copy of your ID may be needed to prove your name, address, or age. It also contains numbers and barcodes that can unlock accounts. Use this checklist before sending a photo or scan.',
+    readTime: '5 min read',
+    sections: [
+      {
+        h2: 'What to cover on an ID',
+        bullets: [
+          '**The ID or license number.** It is an identifier that can be used for verification impersonation.',
+          '**Date of birth** if the recipient only needs to confirm your name and photo.',
+          '**Home address** if it is not needed for the purpose — for example, an age check at a short-term rental.',
+          '**Signature.** Your signature can be copied from an image.',
+          '**The barcode or 2D strip.** Driver’s licenses and some IDs carry a PDF417 barcode containing all the printed data, including the ID number. Cover the entire code, not just the printed text.',
+          '**Back-of-card numbers and magnetic-strip text.** The back has its own numbers, restrictions, and barcodes. If the recipient needs both sides, check both.',
+        ],
+      },
+      {
+        h2: 'What the recipient may actually need',
+        paragraphs: [
+          'Ask why the copy is requested. For an age check, a photo plus name and expiry may be enough. For a rental application, the landlord may need your name and current address. For a notary, they may need the full document in person. Never hide a field the recipient explicitly says it must verify.',
+        ],
+      },
+      {
+        h2: 'Redact an ID step by step',
+        steps: [
+          '**Make a clean scan as a PDF.** If the only option is a phone photo, put the front and back on a plain background and crop the photo into a PDF before opening it in RedactDock.',
+          '**Open it in [RedactDock](/app).** Scanned IDs have no text layer, so draw boxes manually. Zoom in so small digits are fully covered without hiding your face or name.',
+          '**Cover the barcode and the signature too.** Check the corners and the back of the card.',
+          '**Export the flattened PDF.** Free exports cover up to two pages, which is enough for most front-and-back copies.',
+          '**Open the exported file and compare it to the original.** Make sure the name, photo, and any fields the recipient required are still visible, and nothing else leaked through.',
+        ],
+      },
+      {
+        h2: 'Before you send it',
+        bullets: [
+          'Send only the side the recipient asked for, and use a secure upload portal when one is offered.',
+          'A screenshot is easier to fake than a full-page scan, and some offices reject it. Keep the whole card visible.',
+          'Do not upload a dark or glare-filled photo that makes the covered areas ambiguous. Retake it if the redaction box touches required text.',
+          'Ask how long the recipient keeps the copy. You cannot control that once it is sent.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'how-to-redact-a-contract',
+    category: 'Contracts',
+    title: 'How to redact a contract before sharing it for review',
+    description:
+      'How to remove names, addresses, bank details, and signatures from a contract PDF while keeping the terms readable.',
+    h1: 'How to redact a contract before sharing it for review',
+    lede:
+      'Contracts mix legal terms you need to discuss with personal and banking details that do not need to travel with them. A careful redaction protects those details without making the agreement harder to read.',
+    readTime: '5 min read',
+    sections: [
+      {
+        h2: 'What to hide in a contract',
+        bullets: [
+          '**Full names and signatures.** If you are asking an attorney or colleague for a second opinion, they rarely need your signature image.',
+          '**Home addresses, phone numbers, and email addresses.** Replace the need for them by sharing through a private channel instead.',
+          '**Bank account and routing numbers.** Payment clauses often include full account details that are not relevant to a contract review.',
+          '**Tax identifiers, company registration numbers, and ID numbers** where they are not part of the term being discussed.',
+          '**Negotiation notes, tracked changes, and metadata.** Flattened export avoids carrying over PDF comments and document properties.',
+          '**Unredacted drafts or schedules** that may be attached to the end of the document.',
+        ],
+        callout:
+          '**Keep the clauses readable.** Redact names and identifiers, not obligations, dates, amounts, or definitions. If you hide terms, the person reviewing the contract is not seeing the real agreement.',
+      },
+      {
+        h2: 'Choose what to share',
+        paragraphs: [
+          'If a reviewer only needs a section, send only those pages as a separate PDF — but check the document for cross-references to exhibits or other sections. If you send the whole contract, review every page, including schedules, annexes, and signature pages.',
+        ],
+      },
+      {
+        h2: 'Redact a contract step by step',
+        steps: [
+          '**Keep the signed original in a safe place.** Work on a copy saved with a clear name such as “contract-review-copy”.',
+          '**Open the PDF in [RedactDock](/app).** The document stays in your browser; you do not upload it to a server.',
+          '**Draw boxes over names, addresses, signatures, bank details, and anything else you would not post publicly.** Pro adds automatic detection for common identifiers and redact-all-matches across pages.',
+          '**Review the pages in order.** Cover every mention of a name or account number. Check headers, footers, footnotes, and the signature page.',
+          '**Export the flattened PDF and inspect it.** The exported copy is rebuilt from page images with the boxes burned in, so the original text and comments are not carried over.',
+        ],
+      },
+      {
+        h2: 'What redaction cannot do',
+        paragraphs: [
+          'Redaction hides information; it does not change the contract. Do not use it to alter a clause, a date, or an amount. If you need help interpreting an agreement, send the redacted copy to your attorney through their preferred secure channel and keep the original available for their review.',
+          'Scanned contracts have no text layer, so automatic detection and search will not find anything. Use manual boxes and zoom in when checking small print.',
+        ],
+      },
+    ],
+  },
+];
+
+const allGuides = [...coreGuides, ...bankGuides, ...documentGuides];
 
 function inline(text) {
   return text
@@ -487,7 +694,7 @@ function header(active = '') {
 function footer() {
   return `<footer class="g-footer"><div class="g-footer-in">
   <span>© ${new Date().getFullYear()} RedactDock. No trackers. No document uploads.</span>
-  <span><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://listicle.fulinlabs.com/tools/redactdock">Listed on Listicle</a></span>
+  <span><a href="/app">Redactor</a><a href="/pricing">Pricing</a><a href="/guides/">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://listicle.fulinlabs.com/tools/redactdock">Listed on Listicle</a></span>
 </div></footer>`;
 }
 
@@ -577,6 +784,7 @@ ${header('guides')}
   </header>
   <section class="g-index-section"><h2>Start here</h2><div class="g-index-grid">${coreGuides.map(card).join('')}</div></section>
   <section class="g-index-section"><h2>Bank statement guides</h2><div class="g-index-grid">${bankGuides.map(card).join('')}</div></section>
+  <section class="g-index-section"><h2>More document guides</h2><div class="g-index-grid">${documentGuides.map(card).join('')}</div></section>
 </main>
 ${footer()}
 </body>
@@ -588,6 +796,7 @@ function sitemap() {
     '/',
     '/app',
     '/pricing',
+    '/about',
     '/privacy',
     '/terms',
     '/refunds',
