@@ -1,0 +1,61 @@
+{
+  "$schema": "https://wvw.dev/apps.schema.json",
+  "store": {
+    "name": "RedactDock",
+    "developer": "Owen Sutka",
+    "tagline": "Private, browser-local PDF tools.",
+    "url": "https://redactdock.104-248-122-142.sslip.io",
+    "github": "https://github.com/OwenSutka"
+  },
+  "categories": [
+    {
+      "id": "web",
+      "name": "Web Apps"
+    },
+    {
+      "id": "productivity",
+      "name": "Productivity"
+    },
+    {
+      "id": "utilities",
+      "name": "Utilities"
+    }
+  ],
+  "apps": [
+    {
+      "id": "redactdock",
+      "name": "RedactDock",
+      "subtitle": "Private PDF redaction in your browser",
+      "description": "Redact bank statements, IDs, and contracts locally in your browser — no upload, no account for free.",
+      "longDescription": "RedactDock is a browser-local PDF redactor. Draw black boxes or let Pro auto-detect sensitive identifiers, then export a flattened PDF whose pages are re-rendered with the redactions burned in. Original text layers and metadata are not copied into the export. Free manual redaction and export covers documents up to 2 pages; an optional one-time Pro license unlocks unlimited pages, auto-detection, and redact-all-matches. The app works offline after one online visit and includes a free local redaction checker and PDF metadata remover.",
+      "icon": "https://raw.githubusercontent.com/OwenSutka/redactdock/main/public/icon-512.png",
+      "iconStyle": {
+        "scale": 1,
+        "objectFit": "cover",
+        "borderRadius": "22%"
+      },
+      "category": [
+        "web",
+        "productivity",
+        "utilities"
+      ],
+      "platform": "Web",
+      "price": "Free",
+      "github": "https://github.com/OwenSutka/redactdock",
+      "homepage": "https://redactdock.104-248-122-142.sslip.io",
+      "language": "TypeScript",
+      "requirements": "Modern browser",
+      "features": [
+        "PDFs never leave your browser",
+        "Flattened export burns redactions into page images",
+        "Automatic detection with Pro",
+        "Works offline after one visit (PWA)",
+        "Free redaction checker and PDF metadata remover",
+        "Open source (MIT)"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/OwenSutka/redactdock/main/public/redactor-screenshot.png"
+      ]
+    }
+  ]
+}
