@@ -747,6 +747,7 @@ ${guide.sections.map(sectionHtml).join('\n')}
     <p>Open a PDF, draw black boxes, and export a flattened copy. Files never leave your device. Free up to 2 pages; Pro is $19 once.</p>
     <a class="g-btn" href="/app">Open the redactor →</a>
     <p class="g-small">No upload · No account for free · No watermark</p>
+    <p class="g-small">Already redacted? <a href="/redaction-checker">Check whether the text is really gone</a>.</p>
   </div>
   ${moreGuidesHtml(guide.slug)}
 </main>
