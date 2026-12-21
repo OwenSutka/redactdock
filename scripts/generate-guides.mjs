@@ -653,7 +653,115 @@ const documentGuides = [
   },
 ];
 
-const allGuides = [...coreGuides, ...bankGuides, ...documentGuides];
+const mobileGuides = [
+  {
+    slug: 'redact-pdf-on-iphone',
+    category: 'Mobile',
+    title: 'How to redact a PDF on your iPhone without an app',
+    description:
+      'Redact a bank statement, ID, or contract on an iPhone in Safari — no app, no account, and no upload. Includes saving and finding the export.',
+    h1: 'How to redact a PDF on your iPhone without an app',
+    lede:
+      'You do not need to install a PDF app to black out account numbers or personal details on an iPhone. RedactDock runs in Safari (or Chrome) and keeps the file on your phone. Here is the full process, from Mail attachment to exported copy.',
+    readTime: '5 min read',
+    sections: [
+      {
+        h2: 'Before you start',
+        bullets: [
+          'Use a current version of Safari or Chrome on iPhone. The page works in mobile browsers; there is no App Store download.',
+          'Save the PDF to the Files app first if it arrived in Mail, Messages, or another app. Tap the attachment, choose Share, then Save to Files.',
+          'The free tier covers documents up to 2 pages with manual redaction. Pro adds automatic detection and unlimited pages.',
+          'Keep the original PDF. RedactDock creates a new exported file rather than editing the original in place.',
+        ],
+      },
+      {
+        h2: 'Redact a PDF on iPhone step by step',
+        steps: [
+          '**Open Safari** and go to [RedactDock](/app). Tap **Choose a PDF**, then pick the statement or other document from Files or iCloud Drive.',
+          '**Wait for the first page to appear.** If the page is below the buttons, scroll down until you see the document.',
+          '**Draw a box with one finger.** Touch just outside the top-left of the sensitive text and drag to the bottom-right. The page will not scroll while you are drawing on the redaction layer.',
+          '**Zoom in with the minus and plus controls** above the page if you need precision. Check headers, footers, and page two as well.',
+          '**Tap Export redacted PDF**, then open the downloaded file from Safari’s Downloads or the Files app. Confirm that the boxes cover what they should.',
+        ],
+      },
+      {
+        h2: 'If the file picker looks empty',
+        paragraphs: [
+          'Choose Browse in the Files picker and look under On My iPhone, iCloud Drive, or Downloads. If the PDF is in another app, go back to that app and use its Share menu to save a copy to Files first. Very large or password-protected PDFs may need to be unlocked or split before they will open.',
+        ],
+      },
+      {
+        h2: 'Add it to your Home Screen (optional)',
+        paragraphs: [
+          'In Safari, tap the Share button, then Add to Home Screen. RedactDock opens like an app from the icon and, after one online visit, can run its redaction flow offline. It does not require an account, and the PDF is never uploaded.',
+        ],
+      },
+      {
+        h2: 'Privacy and limits on a phone',
+        bullets: [
+          'PDF rendering, redaction, and export happen inside the browser tab. Nothing is sent to a server.',
+          'Automatic detection and search need a text layer, so scanned documents must be boxed manually.',
+          'The free tier is limited to 2 pages. Exports are flattened images, so the text in the output is not selectable or searchable.',
+          'Always review every page in the exported file before sharing it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'redact-pdf-on-android',
+    category: 'Mobile',
+    title: 'How to redact a PDF on Android in Chrome — free, no upload',
+    description:
+      'Redact a bank statement or other PDF on an Android phone with Chrome: tap to choose a file, draw boxes with one finger, and export locally.',
+    h1: 'How to redact a PDF on Android in Chrome — free, no upload',
+    lede:
+      'RedactDock works in Chrome on Android without installing anything from the Play Store. You can choose a PDF from Downloads, draw black boxes with your finger, and export a flattened copy that stays on the phone.',
+    readTime: '5 min read',
+    sections: [
+      {
+        h2: 'Before you start',
+        bullets: [
+          'Use a current version of Chrome on Android. Other Chromium browsers should work too.',
+          'Download the PDF first: from your bank app, email, or Google Drive, use Share or Download and save it to Downloads.',
+          'Manual redaction on documents up to 2 pages is free. Pro, a one-time purchase, adds automatic detection and unlimited pages.',
+        ],
+      },
+      {
+        h2: 'Redact a PDF on Android step by step',
+        steps: [
+          '**Open Chrome** and go to [RedactDock](/app). Tap **Choose a PDF** and pick your file from Downloads.',
+          '**Scroll down to the document** once the first page appears.',
+          '**Drag with one finger** from the top-left to the bottom-right of the information you want to hide. Use the zoom controls above the page to draw tight boxes around small numbers.',
+          '**Check every page.** Look at the statement header, footer, and additional pages. Swipe or use the page controls to move through the file.',
+          '**Tap Export redacted PDF.** Open the downloaded copy from Chrome’s Downloads and make sure the boxes are in the right place before sharing it.',
+        ],
+      },
+      {
+        h2: 'Install it from Chrome (optional)',
+        paragraphs: [
+          'Open Chrome’s menu and choose Add to Home screen or Install app (the wording varies by version). RedactDock behaves like a web app and can open offline after one visit, because its app shell and PDF engine are cached on your device.',
+        ],
+      },
+      {
+        h2: 'Privacy on Android',
+        paragraphs: [
+          'The PDF is read and redacted inside Chrome. No document, filename, or extracted text is uploaded. The server only handles checkout and license keys. RedactDock does not use advertising trackers, and you do not need an account to use the free tier.',
+        ],
+      },
+      {
+        h2: 'Limits to remember',
+        bullets: [
+          'Scanned PDFs have no text layer: draw boxes by hand and zoom in to check the edges.',
+          'Exports are flattened images, so text in the exported PDF cannot be searched or copied — that is intentional.',
+          'The free export covers up to 2 pages. Pro is $19 once if you need more.',
+          'On a small screen it is easier to miss a second page or a footer. Review the whole file before sending it.',
+        ],
+      },
+    ],
+  },
+];
+
+const allGuides = [...coreGuides, ...bankGuides, ...documentGuides, ...mobileGuides];
 
 function inline(text) {
   return text
@@ -786,6 +894,7 @@ ${header('guides')}
   <section class="g-index-section"><h2>Start here</h2><div class="g-index-grid">${coreGuides.map(card).join('')}</div></section>
   <section class="g-index-section"><h2>Bank statement guides</h2><div class="g-index-grid">${bankGuides.map(card).join('')}</div></section>
   <section class="g-index-section"><h2>More document guides</h2><div class="g-index-grid">${documentGuides.map(card).join('')}</div></section>
+  <section class="g-index-section"><h2>Phone guides</h2><div class="g-index-grid">${mobileGuides.map(card).join('')}</div></section>
 </main>
 ${footer()}
 </body>
