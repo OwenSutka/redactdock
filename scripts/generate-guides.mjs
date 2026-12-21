@@ -444,6 +444,222 @@ const bankGuides = [
     note:
       'If the statement includes a promotional or disclosure page, decide whether you need to send that page at all. Sending fewer unnecessary pages is usually safer.',
   }),
+  bankGuide({
+    slug: 'redact-us-bank-statement',
+    bank: 'U.S. Bank',
+    legalName: 'U.S. Bank National Association',
+    kind: 'checking, savings, or credit card statement',
+    lede:
+      'A U.S. Bank statement is useful proof of income or address, but it also carries account details that most recipients do not need. Here is what to cover before sharing it.',
+    intro:
+      'A U.S. Bank statement PDF can include your name and address, account and routing numbers, debit or credit card digits, and a transaction history listing branches, merchants, and transfers. The statement period and ending balance usually do the proving; the rest can often be covered.',
+    hide: [
+      '**Account and routing numbers**, including any repeated in the header or on continuation pages.',
+      '**Debit or credit card numbers**, expiration dates, and security details if printed.',
+      '**Home address, phone, and email** when the recipient already has them.',
+      '**Transactions that reveal private matters**, such as medical, legal, or personal transfers.',
+      '**Signatures, barcodes, and QR codes** if they appear.',
+    ],
+    keep: [
+      'Your name and U.S. Bank branding.',
+      'The statement period and closing date.',
+      'Ending balance and qualifying deposits or payments.',
+      'The account type and last four digits if the recipient uses them to match the document.',
+    ],
+    stepOne:
+      'Sign in to U.S. Bank online banking or the mobile app and download the statement as a PDF. Save it locally rather than taking a screenshot.',
+    note:
+      'If you are showing income for a rental or loan, keep the recurring deposits that match your application. Never edit any amounts or dates.',
+  }),
+  bankGuide({
+    slug: 'redact-pnc-bank-statement',
+    bank: 'PNC Bank',
+    legalName: 'PNC Bank, National Association',
+    kind: 'checking, savings, or credit card statement',
+    lede:
+      'PNC statements mix the proof a recipient wants with identifiers you should not share. Use this checklist to redact the latter without changing the numbers.',
+    intro:
+      'A PNC Bank statement PDF generally shows your name and address, account and routing numbers, card digits if you have a card, and a detailed list of deposits, withdrawals, and transfers. Those details are useful to you and unnecessary for most landlords, lenders, or accountants.',
+    hide: [
+      '**The full account and routing numbers**, not just the last four digits.',
+      '**Card numbers, expiry dates, and security codes** if shown on the statement.',
+      '**Your street address and contact details** when the recipient does not need them.',
+      '**Person-to-person transfers and merchant descriptions** that expose unrelated private matters.',
+      '**Barcodes, QR codes, or signatures** on any accompanying notice.',
+    ],
+    keep: [
+      'Your name and PNC Bank branding.',
+      'The statement period and closing date.',
+      'The ending balance and recurring deposits you are relying on.',
+      'The account type if shown separately.',
+    ],
+    stepOne:
+      'Download the PDF statement from PNC online banking or the PNC mobile app. Keep the original safe and work on a copy in RedactDock.',
+    note:
+      'Joint accounts may include another person’s transactions. Make sure every account holder is comfortable with what remains visible before you send it.',
+  }),
+  bankGuide({
+    slug: 'redact-td-bank-statement',
+    bank: 'TD Bank',
+    legalName: 'TD Bank, N.A.',
+    kind: 'checking, savings, or credit card statement',
+    lede:
+      'Sharing a TD Bank statement does not require sharing your account number. Here is how to redact it in your browser and check the result before sending it.',
+    intro:
+      'A TD Bank checking or savings statement PDF lists your account and routing numbers, contact details, and transactions such as direct deposits, debit card purchases, and transfers. The statement period and ending balance usually carry the proof a recipient wants; the rest can often be covered.',
+    hide: [
+      '**Account and routing numbers**, including the small print on later pages.',
+      '**Debit and credit card numbers** and any printed expiration or security details.',
+      '**Your full address and phone number** if the recipient does not need them.',
+      '**Sensitive transactions** such as medical bills, legal payments, or transfers to other accounts.',
+      '**Signatures, barcodes, and QR codes** if shown.',
+    ],
+    keep: [
+      'Your name and TD Bank branding.',
+      'Statement dates and the closing balance.',
+      'Recurring payroll or other deposits you are relying on.',
+      'Account type and last four digits if the recipient uses them to match the document.',
+    ],
+    stepOne:
+      'Sign in to TD online banking or the TD app and download the statement as a PDF, not as a screenshot.',
+    note:
+      'Some statements include a supplemental page with disclosures. Redact those pages too if you share the full document.',
+  }),
+  bankGuide({
+    slug: 'redact-discover-statement',
+    bank: 'Discover',
+    legalName: 'Discover Bank',
+    kind: 'credit card or banking statement',
+    lede:
+      'A Discover statement can reveal your card number, address, and spending habits alongside the balance you need to show. Here is what to hide and what to keep.',
+    intro:
+      'A Discover statement PDF can show your name and address, full or masked card digits, account details, and a list of purchases and payments. If a landlord or accountant needs proof of a balance or a payment, keep that line and cover the identifiers around it.',
+    hide: [
+      '**The account number and any card digits** you do not need to show.',
+      '**Your home address, phone number, and email** when they are not required.',
+      '**Purchases that reveal medical, legal, or other private matters.**',
+      '**Credit limit, offers, or promotional codes** if they are not relevant to what you are proving.',
+      '**Barcodes, signatures, and QR codes** if present.',
+    ],
+    keep: [
+      'Your name and Discover branding.',
+      'The statement period and payment due date, if relevant.',
+      'The balance or payment amounts the recipient asked to see.',
+      'Account type and last four digits if the recipient uses them to match the document.',
+    ],
+    stepOne:
+      'Sign in to Discover online or the app and download the statement PDF. Keep the original and redact a copy.',
+    note:
+      'If you need to prove income or payment history, ask which specific lines the recipient needs. Do not alter balances, dates, or any other figures.',
+  }),
+  bankGuide({
+    slug: 'redact-ally-bank-statement',
+    bank: 'Ally Bank',
+    legalName: 'Ally Bank',
+    kind: 'checking or savings statement',
+    lede:
+      'An Ally Bank statement is often used to show savings or income. You can keep the balance and hide the account numbers and transactions that are nobody else’s business.',
+    intro:
+      'An Ally Bank statement PDF can include your name and address, account and routing numbers, interest and deposit details, and transfers between accounts. The ending balance and any qualifying deposits usually do the work; identifiers can generally be covered.',
+    hide: [
+      '**Account and routing numbers** in the header and on later pages.',
+      '**Your home address, phone, and email** if the recipient already has them.',
+      '**Transfers to other accounts and sensitive purchases** that are not part of what you are proving.',
+      '**Tax identifiers or barcodes** if they appear on the statement.',
+      '**Signatures or QR codes** on any accompanying notice.',
+    ],
+    keep: [
+      'Your name and Ally Bank branding.',
+      'The statement period and closing date.',
+      'Ending balance, qualifying deposits, and interest details the recipient asked for.',
+      'The account type and last four digits if needed for matching.',
+    ],
+    stepOne:
+      'Download the statement PDF from Ally online banking or the Ally app. Save it locally and work on a copy.',
+    note:
+      'If a recipient asks for a “full statement,” check whether a redacted copy is acceptable. Hide information; never change the numbers.',
+  }),
+  bankGuide({
+    slug: 'redact-charles-schwab-statement',
+    bank: 'Charles Schwab',
+    legalName: 'Charles Schwab Bank, SSB',
+    kind: 'checking or savings statement',
+    lede:
+      'A Charles Schwab Bank statement is strong proof of funds, and it also contains account and personal details. Redact it locally before sharing a copy.',
+    intro:
+      'A Charles Schwab Bank checking or savings statement can include your name and address, account and routing numbers, interest details, and a list of deposits, withdrawals, and transfers. For most verification purposes, the account type, statement period, and ending balance are the parts that matter.',
+    hide: [
+      '**Account and routing numbers**, including repeated numbers in headers and footers.',
+      '**Your home address, telephone number, and email** if the recipient does not require them.',
+      '**Transactions that are unrelated to the purpose**, such as transfers, medical payments, or gifts.',
+      '**Signatures, barcodes, and QR codes** if present.',
+      '**Other account numbers** that appear on the statement.',
+    ],
+    keep: [
+      'Your name and Charles Schwab branding.',
+      'Statement dates and the closing balance.',
+      'Deposits or transfers that support what you are proving.',
+      'Account type and last four digits if the recipient requested them.',
+    ],
+    stepOne:
+      'Sign in to Schwab and download the bank statement as a PDF. Check that you have the right account and statement period.',
+    note:
+      'Schwab also issues brokerage and other statements. The same rule applies: keep the balances or activity the recipient needs and cover unrelated accounts, holdings, and identifiers.',
+  }),
+  bankGuide({
+    slug: 'redact-navy-federal-statement',
+    bank: 'Navy Federal',
+    legalName: 'Navy Federal Credit Union',
+    kind: 'checking or savings statement',
+    lede:
+      'A Navy Federal statement can prove income or savings while exposing more than a landlord needs. Here is how to get a clean copy without uploading it.',
+    intro:
+      'A Navy Federal Credit Union statement PDF typically shows your name and address, member and account numbers, deposit and withdrawal details, and transfers. Those identifiers are sensitive; the statement period and balances are usually the parts a recipient needs to see.',
+    hide: [
+      '**Member, account, and routing numbers** throughout the statement.',
+      '**Debit or credit card numbers** and any expiry details if printed.',
+      '**Your full address and contact details** when the recipient already has them.',
+      '**Sensitive transactions** such as medical providers, legal payments, or transfers to other accounts.',
+      '**Signatures, barcodes, and QR codes** if present.',
+    ],
+    keep: [
+      'Your name and Navy Federal branding.',
+      'The statement period and closing date.',
+      'Ending balance and recurring deposits that support your application.',
+      'Account type and last four digits if needed for matching.',
+    ],
+    stepOne:
+      'Sign in to Navy Federal online banking or the app and download your statement as a PDF. Save it locally before opening it in RedactDock.',
+    note:
+      'If you are sharing a joint statement, the other account holder’s transactions may be visible. Check that they are comfortable with the redacted copy too.',
+  }),
+  bankGuide({
+    slug: 'redact-usaa-statement',
+    bank: 'USAA',
+    legalName: 'USAA Federal Savings Bank',
+    kind: 'checking, savings, or credit card statement',
+    lede:
+      'USAA statements contain the proof a lender may need and identifiers you should keep private. Here is a practical checklist for a flattened, browser-made copy.',
+    intro:
+      'A USAA statement PDF can include your name and address, account and routing numbers, card details, and a list of purchases, deposits, and transfers. Before sending it, identify the exact balance or income lines the recipient needs and cover the rest.',
+    hide: [
+      '**Account and routing numbers**, including numbers repeated on later pages.',
+      '**Card numbers and expiry or security details** if shown.',
+      '**Your street address, phone number, and email** if they are not required.',
+      '**Unrelated or sensitive transactions.**',
+      '**Signatures, barcodes, and QR codes** if present.',
+    ],
+    keep: [
+      'Your name and USAA branding.',
+      'The statement period and closing date.',
+      'The ending balance and qualifying deposits or payments.',
+      'The account type if shown separately.',
+    ],
+    stepOne:
+      'Sign in to USAA online or the USAA app and download the statement as a PDF. Check you have the right account and statement period.',
+    note:
+      'If a recipient asks for a “full statement,” ask whether redacted copies are accepted. Cover information rather than changing any amounts or dates.',
+  }),
 ];
 
 const documentGuides = [
