@@ -34,7 +34,36 @@
     <meta name="twitter:image" content="https://redactdock.104-248-122-142.sslip.io/og-image.png" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-fallback">
+        <header class="boot-head">
+          <a class="boot-brand" href="/">RedactDock</a>
+          <nav aria-label="Primary">
+            <a href="/app">Redactor</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/guides/">Guides</a>
+            <a href="/redaction-checker">Checker</a>
+            <a href="/about">About</a>
+          </nav>
+        </header>
+        <main class="boot-main">
+          <p class="boot-kicker">PRIVATE BY ARCHITECTURE</p>
+          <h1>Redact the PDF.<br /><em>Not your privacy.</em></h1>
+          <p class="boot-lede">
+            Black out bank statements, IDs, and contracts right in your browser.
+            <strong>Your file never leaves this device.</strong> Free up to 2 pages; Pro is $19 once
+            for unlimited pages and automatic detection.
+          </p>
+          <p class="boot-links">
+            <a class="boot-btn" href="/app">Open the redactor</a>
+            <a href="/redaction-checker">Check a redaction</a>
+            <a href="/pdf-metadata-remover">Remove PDF metadata</a>
+            <a href="/free-pdf-redactor.html">Free PDF redactor</a>
+          </p>
+          <p class="boot-small">No upload · No account for free · No watermark</p>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -4020,6 +4020,113 @@ details[open] .faq-plus::after {
   }
 }
 
+.boot-fallback {
+  min-height: 100vh;
+  padding: 0 24px 60px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.boot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.boot-brand {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.boot-head nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.boot-head nav a {
+  color: var(--ink-3);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boot-main {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 72px 0 40px;
+}
+
+.boot-kicker {
+  margin: 0 0 18px;
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.boot-main h1 {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.boot-main h1 em {
+  color: var(--accent);
+}
+
+.boot-lede {
+  max-width: 680px;
+  margin: 0 0 24px;
+  color: var(--ink-3);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.boot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 0 0 18px;
+}
+
+.boot-links a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.boot-links .boot-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.boot-small {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
